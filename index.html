@@ -3,474 +3,1082 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0e13" />
+  <meta name="theme-color" content="#090b10" />
   <meta name="description" content="Mohamad Alshiekh — Software Engineer specializing in Flutter, full-stack development, application security, and AI-powered applications." />
   <meta property="og:title" content="Mohamad Alshiekh | Software Engineer" />
   <meta property="og:description" content="Flutter, full-stack engineering, application security, and AI-powered products." />
   <meta property="og:type" content="website" />
   <title>Mohamad Alshiekh — Software Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230b0e13'/%3E%3Ctext x='50' y='62' font-family='Arial' font-size='40' font-weight='700' text-anchor='middle' fill='%23c8f169'%3EMA%3C/text%3E%3C/svg%3E">
-  <style>
-    :root {
-      --bg: #0b0e13;
-      --bg-soft: #10151d;
-      --panel: #121923;
-      --panel-2: #171f2a;
-      --line: rgba(226, 235, 245, .10);
-      --line-strong: rgba(226, 235, 245, .17);
-      --text: #f1f4f6;
-      --muted: #9aa6b4;
-      --subtle: #687585;
-      --accent: #c8f169;
-      --accent-dark: #a8d54e;
-      --blue: #8cb9ff;
-      --purple: #b7a1ff;
-      --radius: 22px;
-      --max: 1160px;
-      --shadow: 0 28px 90px rgba(0,0,0,.32);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
-    body {
-      margin: 0; color: var(--text); background: var(--bg);
-      font-family: 'DM Sans', sans-serif; line-height: 1.65; overflow-x: hidden;
-      background-image: radial-gradient(circle at 86% 4%, rgba(98,126,75,.12), transparent 25%), radial-gradient(circle at 8% 34%, rgba(79,111,160,.10), transparent 26%);
-    }
-    body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index:-1; opacity:.16; background-image:linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px); background-size:56px 56px; mask-image:linear-gradient(to bottom,black,transparent 82%); }
-    a { color:inherit; text-decoration:none; }
-    button { font:inherit; }
-    .container { width:min(var(--max), calc(100% - 48px)); margin-inline:auto; }
-    .mono { font-family:'DM Mono', monospace; }
-    .eyebrow { display:flex; align-items:center; gap:10px; color:var(--accent); text-transform:uppercase; letter-spacing:.17em; font:500 11px 'DM Mono',monospace; }
-    .eyebrow::before { content:""; width:24px; height:1px; background:var(--accent); }
-    .section { padding:112px 0; }
-    .section-head { display:flex; justify-content:space-between; align-items:end; gap:28px; margin-bottom:38px; }
-    .section-head h2 { font:700 clamp(32px,4.4vw,52px)/1.08 'Manrope',sans-serif; letter-spacing:-.055em; margin:13px 0 0; }
-    .section-head p { color:var(--muted); max-width:420px; margin:0; font-size:14px; }
-    .accent { color:var(--accent); }
-
-    /* Navigation */
-    .site-header { position:sticky; top:0; z-index:50; border-bottom:1px solid transparent; transition:background .25s,border-color .25s; }
-    .site-header.scrolled { background:rgba(11,14,19,.84); backdrop-filter:blur(18px); border-color:var(--line); }
-    .nav { height:78px; display:flex; justify-content:space-between; align-items:center; }
-    .brand { display:flex; align-items:center; gap:12px; font:800 15px 'Manrope',sans-serif; letter-spacing:-.03em; }
-    .brand-mark { width:36px; height:36px; display:grid; place-items:center; border-radius:11px; background:var(--accent); color:#10150a; font:800 13px 'Manrope',sans-serif; box-shadow:0 0 25px rgba(200,241,105,.17); }
-    .brand small { display:block; color:var(--subtle); text-transform:uppercase; letter-spacing:.15em; font:500 9px 'DM Mono',monospace; margin-top:1px; }
-    .nav-links { display:flex; align-items:center; gap:30px; color:#b3bdc8; font-size:12px; font-weight:600; }
-    .nav-links a { transition:color .2s; }
-    .nav-links a:hover { color:var(--accent); }
-    .nav-cta { border:1px solid var(--line-strong); border-radius:999px; padding:10px 16px; color:var(--text)!important; }
-    .nav-cta:hover { border-color:var(--accent); color:var(--accent)!important; }
-    .menu-toggle { display:none; border:1px solid var(--line); color:var(--text); background:var(--panel); width:42px;height:42px;border-radius:12px; cursor:pointer; }
-
-    /* Hero */
-    .hero { min-height:690px; padding:92px 0 76px; display:flex; align-items:center; position:relative; }
-    .hero-grid { display:grid; grid-template-columns:1.12fr .88fr; align-items:center; gap:70px; }
-    .availability { display:inline-flex; align-items:center; gap:9px; padding:7px 12px; border:1px solid rgba(200,241,105,.22); background:rgba(200,241,105,.055); border-radius:999px; color:#d9eead; font:500 10px 'DM Mono',monospace; letter-spacing:.06em; }
-    .availability i { width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent); }
-    .hero h1 { font:800 clamp(49px,7.1vw,88px)/.99 'Manrope',sans-serif; letter-spacing:-.075em; margin:27px 0 22px; max-width:720px; }
-    .hero h1 span { color:var(--accent); display:block; }
-    .hero-subtitle { color:#c1cbd4; font-size:17px; max-width:570px; line-height:1.75; margin:0 0 30px; }
-    .hero-subtitle strong { color:var(--text); font-weight:600; }
-    .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:46px; padding:0 18px; border-radius:12px; font-size:12px; font-weight:700; transition:transform .2s,background .2s,border-color .2s; cursor:pointer; }
-    .btn:hover { transform:translateY(-2px); }
-    .btn-primary { background:var(--accent); color:#11170a; box-shadow:0 10px 30px rgba(200,241,105,.12); }
-    .btn-primary:hover { background:#d6fa8c; }
-    .btn-ghost { border:1px solid var(--line-strong); color:var(--text); background:rgba(255,255,255,.02); }
-    .btn-ghost:hover { border-color:rgba(200,241,105,.55); }
-    .hero-meta { display:flex; gap:24px; margin-top:42px; flex-wrap:wrap; }
-    .meta-item { border-left:1px solid var(--line-strong); padding-left:13px; }
-    .meta-item strong { display:block; font:700 20px 'Manrope',sans-serif; letter-spacing:-.04em; }
-    .meta-item span { display:block; color:var(--subtle); font:10px 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.1em; margin-top:3px; }
-    .hero-visual { position:relative; min-height:425px; display:grid; place-items:center; }
-    .orbit { position:absolute; border:1px solid rgba(200,241,105,.10); border-radius:50%; transform:rotate(-24deg); }
-    .orbit.one { width:410px;height:280px; }
-    .orbit.two { width:480px;height:340px; transform:rotate(34deg); border-color:rgba(140,185,255,.10); }
-    .hero-card { width:min(100%,390px); position:relative; z-index:2; padding:22px; border-radius:24px; border:1px solid var(--line-strong); background:linear-gradient(145deg,rgba(28,39,51,.96),rgba(15,21,29,.94)); box-shadow:var(--shadow); transform:rotate(2deg); }
-    .card-top { display:flex;justify-content:space-between;align-items:center;padding-bottom:17px;border-bottom:1px solid var(--line); }
-    .window-dots { display:flex;gap:5px; }.window-dots i { width:6px;height:6px;border-radius:50%;background:#566271; }.window-dots i:first-child{background:#c8f169;}
-    .card-top span { color:var(--subtle);font:10px 'DM Mono',monospace; }
-    .profile-row { display:flex;align-items:center;gap:14px;padding:22px 0 18px; }
-    .avatar { width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(140deg,#d8f89c,#8fb94e);color:#19210d;font:800 18px 'Manrope',sans-serif; }
-    .profile-row h3 { margin:0;font:700 17px 'Manrope',sans-serif;letter-spacing:-.04em; }
-    .profile-row p { margin:3px 0 0;color:var(--muted);font-size:11px; }
-    .code-line { display:flex;justify-content:space-between;gap:12px;color:#b1bdc9;font:10px 'DM Mono',monospace;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.045); }
-    .code-line b { color:var(--accent);font-weight:400; }
-    .signal-box { background:rgba(200,241,105,.055);border:1px solid rgba(200,241,105,.15);border-radius:14px;padding:14px;margin-top:17px; }
-    .signal-head { display:flex;justify-content:space-between;color:#d6e9b3;font:10px 'DM Mono',monospace; }
-    .signal-bars { display:flex;align-items:end;gap:5px;height:44px;margin-top:13px; }
-    .signal-bars i { flex:1;background:linear-gradient(to top,rgba(200,241,105,.23),var(--accent));border-radius:4px 4px 1px 1px;opacity:.86; }
-    .float-tag { position:absolute;z-index:3;padding:10px 13px;border:1px solid var(--line-strong);border-radius:12px;background:#141c26;box-shadow:0 14px 36px rgba(0,0,0,.3);font:10px 'DM Mono',monospace;color:#dce5eb; }
-    .float-tag.left { left:-2px;top:72px;transform:rotate(-7deg); }.float-tag.right { right:-12px;bottom:62px;transform:rotate(5deg); }
-    .float-tag em { color:var(--accent);font-style:normal; }
-    .scroll-note { position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:var(--subtle);font:9px 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:10px; }
-    .scroll-note::before { content:"";width:28px;height:1px;background:var(--subtle); }
-
-    /* Marquee */
-    .stack-strip { border-block:1px solid var(--line);background:rgba(255,255,255,.018);overflow:hidden; }
-    .stack-inner { display:flex;align-items:center;justify-content:space-between;gap:25px;min-height:76px;white-space:nowrap; }
-    .stack-label { color:var(--subtle);font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.15em; }
-    .stack-list { display:flex;flex-wrap:wrap;gap:10px; }
-    .stack-list span { color:#b5c0cb;font-size:11px;padding:7px 11px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.018); }
-
-    /* About */
-    .about-grid { display:grid;grid-template-columns:.8fr 1.2fr;gap:84px;align-items:start; }
-    .about-aside { position:sticky;top:115px; }
-    .about-aside .big-index { font:800 clamp(90px,13vw,150px)/.9 'Manrope',sans-serif;letter-spacing:-.1em;color:rgba(200,241,105,.14);margin-top:25px; }
-    .about-copy h3 { margin:0 0 17px;font:600 25px/1.35 'Manrope',sans-serif;letter-spacing:-.04em;max-width:660px; }
-    .about-copy p { color:var(--muted);font-size:14px;margin:0 0 18px;max-width:690px; }
-    .about-highlights { display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px; }
-    .highlight { padding:17px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.02); }
-    .highlight strong { display:block;font:700 21px 'Manrope',sans-serif;letter-spacing:-.05em;color:var(--accent); }
-    .highlight span { display:block;color:var(--muted);font-size:10px;margin-top:5px; }
-
-    /* Projects */
-    .projects-section { background:linear-gradient(180deg,transparent,rgba(255,255,255,.018) 22%,rgba(255,255,255,.018) 82%,transparent); }
-    .project-filters { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:25px; }
-    .filter-btn { border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:8px 13px;font-size:11px;cursor:pointer;transition:.2s; }
-    .filter-btn:hover,.filter-btn.active { color:#11170a;background:var(--accent);border-color:var(--accent); }
-    .project-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px; }
-    .project-card { min-width:0;background:linear-gradient(160deg,rgba(23,32,43,.88),rgba(16,22,30,.92));border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s; }
-    .project-card:hover { transform:translateY(-5px);border-color:rgba(200,241,105,.35);box-shadow:0 22px 54px rgba(0,0,0,.24); }
-    .project-card[hidden] { display:none; }
-    .project-art { height:218px;position:relative;overflow:hidden;padding:20px;isolation:isolate; }
-    .project-art::before { content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(circle at 80% 20%,rgba(200,241,105,.12),transparent 40%),linear-gradient(135deg,#1a2830,#101820 70%); }
-    .project-art::after { content:"";position:absolute;inset:0;z-index:-1;opacity:.20;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(120deg,black,transparent 85%); }
-    .art-kicker { color:rgba(231,240,246,.62);font:9px 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase; }
-    .art-title { font:800 23px/1.05 'Manrope',sans-serif;letter-spacing:-.06em;margin-top:7px;max-width:70%; }
-    .art-caption { color:rgba(222,232,239,.6);font:9px 'DM Mono',monospace;margin-top:8px; }
-    .mini-window { position:absolute;right:20px;bottom:17px;width:56%;height:118px;border:1px solid rgba(255,255,255,.17);border-radius:12px;background:rgba(12,19,26,.78);box-shadow:0 15px 35px rgba(0,0,0,.28);padding:10px;backdrop-filter:blur(7px); }
-    .mini-head { display:flex;gap:4px;border-bottom:1px solid rgba(255,255,255,.09);padding-bottom:7px; }
-    .mini-head i { width:5px;height:5px;border-radius:50%;background:#667685; }
-    .mini-head i:first-child { background:var(--accent); }
-    .mini-line { height:5px;border-radius:5px;background:rgba(200,213,225,.14);margin-top:8px;width:75%; }
-    .mini-line.short { width:42%; }.mini-line.green { background:rgba(200,241,105,.5);width:58%; }
-    .mini-chart { position:absolute;right:12px;bottom:12px;width:45%;height:42px; }
-    .art-waf::before { background:radial-gradient(circle at 80% 30%,rgba(200,241,105,.21),transparent 35%),linear-gradient(135deg,#1c2b31,#101820 70%); }
-    .shield { position:absolute;left:28px;bottom:23px;width:102px;height:118px;color:#c8f169;filter:drop-shadow(0 0 24px rgba(200,241,105,.20)); }
-    .art-gym::before { background:radial-gradient(circle at 20% 85%,rgba(101,191,145,.2),transparent 45%),linear-gradient(135deg,#172c2a,#101a1b 75%); }
-    .art-gym .mini-window { width:48%;height:140px;right:22px;bottom:14px; }
-    .phone-shell { position:absolute;left:34px;bottom:-30px;width:93px;height:170px;border:3px solid rgba(229,240,232,.58);border-radius:19px;background:#15221f;padding:12px 7px;box-shadow:0 15px 28px rgba(0,0,0,.35); }
-    .phone-shell::before { content:"";display:block;width:27px;height:4px;border-radius:4px;background:#52645d;margin:0 auto 12px; }
-    .phone-dot { width:30px;height:30px;border-radius:10px;background:#9fce8b;margin:8px auto; }
-    .phone-row { height:6px;border-radius:8px;background:rgba(221,239,226,.2);margin:7px 4px; }
-    .art-cmcs::before { background:radial-gradient(circle at 83% 20%,rgba(140,185,255,.23),transparent 38%),linear-gradient(135deg,#1d2b3e,#131b28 75%); }
-    .art-cmcs .mini-window { width:65%;height:135px;right:20px;bottom:17px; }
-    .stat-pills { display:flex;gap:6px;margin-top:12px; }.stat-pills i { flex:1;height:24px;border-radius:5px;background:rgba(140,185,255,.17);border:1px solid rgba(140,185,255,.2); }
-    .art-commerce::before { background:radial-gradient(circle at 20% 15%,rgba(183,161,255,.22),transparent 38%),linear-gradient(135deg,#241f3b,#141522 75%); }
-    .product-tiles { position:absolute;right:22px;bottom:20px;display:grid;grid-template-columns:repeat(3,56px);gap:7px;transform:rotate(-4deg); }
-    .product-tiles i { height:62px;border-radius:8px;background:linear-gradient(145deg,#7464a4,#2a3150);border:1px solid rgba(255,255,255,.15); }
-    .product-tiles i:nth-child(2){background:linear-gradient(145deg,#c29a74,#433344)}.product-tiles i:nth-child(3){background:linear-gradient(145deg,#7495a4,#283d52)}
-    .art-transport::before { background:radial-gradient(circle at 80% 20%,rgba(90,173,212,.25),transparent 38%),linear-gradient(135deg,#142b3a,#101a27 75%); }
-    .route-map { position:absolute;right:20px;bottom:9px;width:62%;height:160px;opacity:.95; }
-    .art-chat::before { background:radial-gradient(circle at 70% 40%,rgba(91,168,181,.2),transparent 40%),linear-gradient(135deg,#172b35,#101a22 75%); }
-    .chat-window { position:absolute;right:22px;bottom:18px;width:62%;height:132px;padding:12px;border-radius:13px;border:1px solid rgba(255,255,255,.16);background:rgba(8,17,23,.65); }
-    .bubble { height:20px;width:67%;border-radius:8px 8px 8px 2px;background:rgba(112,180,188,.28);margin:7px 0; }.bubble.right { margin-left:auto;background:rgba(200,241,105,.19);border-radius:8px 8px 2px 8px;width:55%; }
-    .art-tailor::before { background:radial-gradient(circle at 75% 20%,rgba(220,171,129,.21),transparent 38%),linear-gradient(135deg,#30251f,#171714 75%); }
-    .fabric-swatches { position:absolute;right:26px;bottom:22px;display:flex;gap:8px;transform:rotate(-8deg); }
-    .fabric-swatches i { width:42px;height:110px;border-radius:7px;background:repeating-linear-gradient(0deg,#7e6250 0 4px,#b39272 4px 6px);box-shadow:0 12px 25px #080b0d; }.fabric-swatches i:nth-child(2){background:repeating-linear-gradient(45deg,#263e3e 0 3px,#77938b 3px 5px);transform:translateY(-12px)}.fabric-swatches i:nth-child(3){background:repeating-linear-gradient(90deg,#493c50 0 5px,#a58b9c 5px 7px);transform:translateY(7px)}
-    .art-toys::before { background:radial-gradient(circle at 78% 20%,rgba(245,190,95,.22),transparent 38%),linear-gradient(135deg,#2a2922,#171a1b 75%); }
-    .toy-shapes { position:absolute;right:24px;bottom:21px;display:flex;gap:10px;align-items:end; }
-    .toy-shapes i { display:block;width:48px;height:68px;border-radius:12px 12px 10px 10px;background:linear-gradient(145deg,#e5a75b,#87502d);box-shadow:0 12px 22px rgba(0,0,0,.3); }.toy-shapes i:nth-child(2){height:92px;background:linear-gradient(145deg,#86bad1,#34596c)}.toy-shapes i:nth-child(3){height:55px;background:linear-gradient(145deg,#d7a6c4,#714d6e)}
-    .art-vault::before { background:radial-gradient(circle at 22% 22%,rgba(200,241,105,.20),transparent 36%),linear-gradient(135deg,#222b2c,#121a1b 75%); }
-    .vault-circle { position:absolute;left:30px;bottom:21px;width:112px;height:112px;border:8px solid rgba(200,241,105,.62);border-radius:50%;box-shadow:inset 0 0 0 5px rgba(200,241,105,.11),0 0 27px rgba(200,241,105,.12);display:grid;place-items:center; }
-    .vault-circle::before { content:"";width:39px;height:39px;border:3px solid #c8f169;border-radius:50%;box-shadow:0 0 0 9px rgba(200,241,105,.08); }
-    .art-todo::before { background:radial-gradient(circle at 82% 16%,rgba(140,185,255,.2),transparent 40%),linear-gradient(135deg,#1c2740,#131a2b 75%); }
-    .todo-list { position:absolute;right:25px;bottom:18px;width:59%;padding:10px;border:1px solid rgba(255,255,255,.16);background:rgba(9,16,26,.7);border-radius:12px; }
-    .todo-item { display:flex;align-items:center;gap:7px;margin:7px 0; }.todo-item i { width:9px;height:9px;border:1px solid #9dc8ff;border-radius:3px; }.todo-item:nth-child(2) i{background:#9dc8ff}.todo-item span { height:5px;width:65%;background:rgba(220,230,244,.22);border-radius:8px; }
-    .project-body { padding:22px 23px 21px; }
-    .project-overline { display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--subtle);font:9px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.12em; }
-    .project-type { color:var(--accent); }
-    .project-body h3 { margin:12px 0 8px;font:700 21px/1.2 'Manrope',sans-serif;letter-spacing:-.045em; }
-    .project-body p { color:var(--muted);font-size:12px;line-height:1.75;margin:0;min-height:66px; }
-    .project-tags { display:flex;flex-wrap:wrap;gap:6px;margin-top:16px; }
-    .project-tags span { color:#b9c4cf;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:5px 8px;font:9px 'DM Mono',monospace; }
-    .project-links { display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);margin-top:18px;padding-top:15px; }
-    .project-links a { color:#e5ebef;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:7px;transition:color .2s; }
-    .project-links a:hover { color:var(--accent); }
-    .private-note { color:var(--subtle);font:9px 'DM Mono',monospace;display:inline-flex;align-items:center;gap:6px; }
-    .project-footnote { margin-top:23px;color:var(--subtle);font-size:11px; }
-
-    /* Skills */
-    .skills-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:14px; }
-    .skill-card { padding:23px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.02); }
-    .skill-icon { width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(200,241,105,.09);color:var(--accent);margin-bottom:17px; }
-    .skill-card h3 { margin:0 0 12px;font:700 15px 'Manrope',sans-serif;letter-spacing:-.03em; }
-    .skill-card p { color:var(--muted);font-size:11px;line-height:1.85;margin:0; }
-
-    /* Experience */
-    .experience-wrap { border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.018);padding:12px 28px; }
-    .experience-item { display:grid;grid-template-columns:190px 1fr;gap:42px;padding:30px 0;border-bottom:1px solid var(--line); }
-    .experience-item:last-child { border-bottom:0; }
-    .experience-date { color:var(--accent);font:10px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding-top:5px; }
-    .experience-main h3 { margin:0;font:700 20px 'Manrope',sans-serif;letter-spacing:-.04em; }
-    .experience-main .company { color:var(--muted);font-size:12px;margin:4px 0 13px; }
-    .experience-main ul { margin:0;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.85; }
-    .experience-main li { padding-left:4px;margin:3px 0; }
-
-    /* Education/contact/footer */
-    .bottom-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
-    .info-panel { padding:28px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(24,34,45,.8),rgba(15,21,29,.84)); }
-    .info-panel h3 { margin:13px 0 8px;font:700 21px 'Manrope',sans-serif;letter-spacing:-.04em; }
-    .info-panel p { color:var(--muted);font-size:12px;margin:0; }
-    .cert-list { display:flex;flex-wrap:wrap;gap:8px;margin-top:18px; }
-    .cert-list span { font:10px 'DM Mono',monospace;color:#d8e2e9;border:1px solid var(--line);border-radius:8px;padding:8px 10px; }
-    .contact-section { padding:90px 0 105px; }
-    .contact-box { position:relative;overflow:hidden;border:1px solid rgba(200,241,105,.22);border-radius:26px;padding:54px;background:radial-gradient(circle at 90% 0%,rgba(200,241,105,.11),transparent 34%),linear-gradient(135deg,#17232a,#10171e 70%); }
-    .contact-box::after { content:"MA";position:absolute;right:22px;bottom:-75px;color:rgba(200,241,105,.045);font:800 250px 'Manrope',sans-serif;letter-spacing:-.12em;pointer-events:none; }
-    .contact-box h2 { position:relative;z-index:1;font:800 clamp(36px,5vw,58px)/1.06 'Manrope',sans-serif;letter-spacing:-.065em;max-width:700px;margin:15px 0; }
-    .contact-box p { position:relative;z-index:1;color:var(--muted);max-width:520px;font-size:13px;margin:0 0 26px; }
-    .contact-actions { position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px; }
-    footer { border-top:1px solid var(--line);padding:24px 0 32px;color:var(--subtle);font:10px 'DM Mono',monospace; }
-    .footer-inner { display:flex;justify-content:space-between;align-items:center;gap:20px; }
-    .footer-links { display:flex;gap:18px; }.footer-links a:hover{color:var(--accent)}
-    .reveal { opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease; }.js-ready .reveal { opacity:0;transform:translateY(18px); }.js-ready .reveal.visible { opacity:1;transform:none; }
-
-    @media (max-width: 900px) {
-      .hero { min-height:auto;padding:80px 0 100px; }.hero-grid { grid-template-columns:1fr;gap:42px; }.hero-visual { min-height:380px; }.hero-card { width:min(100%,420px); }.hero h1 { max-width:760px; }
-      .about-grid { grid-template-columns:1fr;gap:25px; }.about-aside { position:static; }.about-aside .big-index { display:none; }
-      .skills-grid { grid-template-columns:repeat(2,1fr); }
-      .stack-inner { align-items:flex-start;justify-content:center;flex-direction:column;padding:18px 0;gap:12px; }
-    }
-    @media (max-width: 640px) {
-      .container { width:min(100% - 32px,var(--max)); }
-      .nav { height:68px; }.menu-toggle { display:grid;place-items:center; }.nav-links { display:none;position:absolute;top:68px;left:0;right:0;padding:18px 24px 22px;background:rgba(11,14,19,.97);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:16px; }.nav-links.open { display:flex; }.nav-links a { padding:5px 0; }
-      .hero { padding:65px 0 75px; }.hero h1 { font-size:clamp(45px,14vw,68px); }.hero-subtitle { font-size:14px; }.hero-meta { gap:14px;margin-top:32px; }.meta-item strong { font-size:18px; }.hero-visual { min-height:335px; }.orbit.one{width:300px;height:220px}.orbit.two{width:340px;height:260px}.hero-card{padding:17px;width:calc(100% - 18px)}.float-tag.left{left:-6px;top:36px}.float-tag.right{right:-6px;bottom:27px}
-      .section { padding:78px 0; }.section-head { display:block;margin-bottom:27px; }.section-head p { margin-top:14px; }.project-grid { grid-template-columns:1fr;gap:15px; }.project-art { height:205px; }.project-body p { min-height:0; }.skills-grid { grid-template-columns:1fr; }.about-highlights { grid-template-columns:1fr 1fr; }.experience-wrap { padding:5px 19px; }.experience-item { grid-template-columns:1fr;gap:10px;padding:23px 0; }.bottom-grid { grid-template-columns:1fr; }.contact-box { padding:34px 24px; }.contact-box::after{font-size:170px;right:8px;bottom:-50px}.footer-inner { flex-direction:column;align-items:flex-start; }.scroll-note { display:none; }
-    }
-    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important; } .reveal { opacity:1;transform:none; } }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%23090b10'/%3E%3Ctext x='50' y='63' font-family='Arial,sans-serif' font-size='40' font-weight='800' text-anchor='middle' fill='url(%23g)'%3EMA%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="main.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <header class="site-header" id="top">
     <div class="container nav">
-      <a class="brand" href="#top" aria-label="Mohamad Alshiekh home"><span class="brand-mark">MA</span><span>MOHAMAD ALSHIEKH<small>SOFTWARE ENGINEER</small></span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Expertise</a><a href="#experience">Experience</a><a href="#contact" class="nav-cta">Let's talk ↗</a>
-      </nav>
+      <a class="brand" href="#top" aria-label="Mohamad Alshiekh home">
+        <span class="brand-mark">MA</span>
+        <span class="brand-text">
+          <strong>Mohamad Alshiekh</strong>
+          <small>Software Engineer</small>
+        </span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="#about" data-nav="about">About</a>
+          <a href="#projects" data-nav="projects">Projects</a>
+          <a href="#skills" data-nav="skills">Expertise</a>
+          <a href="#experience" data-nav="experience">Experience</a>
+          <a href="#education" data-nav="education">Credentials</a>
+          <a href="#contact" class="nav-cta" data-nav="contact">
+            Let's talk
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+          </a>
+        </nav>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+          </svg>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
+    <!-- Hero -->
     <section class="hero">
+      <div class="hero-aurora" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy reveal">
-          <div class="availability"><i></i> OPEN TO OPPORTUNITIES · GULF & REMOTE</div>
-          <div class="eyebrow" style="margin-top:28px">SOFTWARE ENGINEER · DAMASCUS, SYRIA</div>
-          <h1>Engineering<br><span>with purpose.</span></h1>
-          <p class="hero-subtitle">I'm <strong>Mohamad Alshiekh</strong> — a software engineer building reliable mobile applications, thoughtful full-stack products, and security-focused systems. My core strength is Flutter, with hands-on experience across backend engineering, AI integration, and application security.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">Explore selected work <span>↘</span></a>
-            <a class="btn btn-ghost" href="mailto:mohamad.alshiekh23@gmail.com">Get in touch <span>↗</span></a>
+          <div class="availability">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>OPEN TO OPPORTUNITIES · GULF &amp; REMOTE</span>
           </div>
+
+          <div class="eyebrow hero-eyebrow">SOFTWARE ENGINEER · DAMASCUS, SYRIA</div>
+
+          <h1>
+            Engineering
+            <span class="hero-accent">with purpose.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            I'm <strong>Mohamad Alshiekh</strong> — a software engineer crafting reliable mobile applications,
+            thoughtful full-stack products, and security-focused systems. My core strength is
+            <strong>Flutter</strong>, backed by hands-on experience across backend architecture,
+            AI integration, and application security.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              Explore selected work
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7" />
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="mailto:mohamad.alshiekh23@gmail.com">
+              Get in touch
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
+            <button class="btn btn-subtle" id="heroCopyEmail" type="button" data-copy="mohamad.alshiekh23@gmail.com" aria-label="Copy email address">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Copy email</span>
+            </button>
+          </div>
+
           <div class="hero-meta">
-            <div class="meta-item"><strong>2+ yrs</strong><span>Professional experience</span></div>
-            <div class="meta-item"><strong>873</strong><span>Exercises indexed · GYM BRO</span></div>
-            <div class="meta-item"><strong>Security+</strong><span>CompTIA · 2025</span></div>
+            <div class="meta-item">
+              <strong>2+ yrs</strong>
+              <span>Professional experience</span>
+            </div>
+            <div class="meta-item">
+              <strong>873</strong>
+              <span>Exercises indexed · GYM BRO</span>
+            </div>
+            <div class="meta-item">
+              <strong>Security+</strong>
+              <span>CompTIA · 2025</span>
+            </div>
           </div>
         </div>
-        <div class="hero-visual reveal" aria-label="Developer profile illustration">
-          <div class="orbit one"></div><div class="orbit two"></div>
-          <div class="float-tag left">// engineering mindset <em>✓</em></div>
-          <div class="hero-card">
-            <div class="card-top"><div class="window-dots"><i></i><i></i><i></i></div><span>mohamad.profile</span><span>● online</span></div>
-            <div class="profile-row"><div class="avatar">MA</div><div><h3>Mohamad Alshiekh</h3><p>Software Engineer / Flutter Developer</p></div></div>
-            <div class="code-line"><span>mobile.engineering</span><b>Flutter · Dart</b></div>
-            <div class="code-line"><span>backend.systems</span><b>NestJS · FastAPI</b></div>
-            <div class="code-line"><span>application.security</span><b>WAF · DDoS</b></div>
-            <div class="code-line"><span>ai.integration</span><b>RAG · LLM APIs</b></div>
-            <div class="signal-box"><div class="signal-head"><span>BUILD / IMPROVE / SECURE</span><span>ACTIVE</span></div><div class="signal-bars"><i style="height:36%"></i><i style="height:61%"></i><i style="height:48%"></i><i style="height:82%"></i><i style="height:67%"></i><i style="height:100%"></i><i style="height:76%"></i><i style="height:91%"></i><i style="height:59%"></i><i style="height:85%"></i><i style="height:71%"></i></div></div>
+
+        <div class="hero-visual reveal" aria-label="Interactive developer profile console">
+          <div class="hero-card spotlight-card">
+            <div class="card-top">
+              <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="mono">mohamad.profile</span>
+              <span class="online-pill mono"><i></i>available</span>
+            </div>
+
+            <div class="profile-row">
+              <div class="avatar" aria-hidden="true">MA</div>
+              <div>
+                <h3>Mohamad Alshiekh</h3>
+                <p>Software Engineer · Flutter &amp; Full-Stack</p>
+              </div>
+              <span class="verified-badge mono">B.Sc. ITE</span>
+            </div>
+
+            <div class="console-tabs" role="tablist" aria-label="Engineering focus areas">
+              <button class="console-tab active" type="button" role="tab" aria-selected="true" data-console-tab="overview">Overview</button>
+              <button class="console-tab" type="button" role="tab" aria-selected="false" data-console-tab="mobile">Mobile</button>
+              <button class="console-tab" type="button" role="tab" aria-selected="false" data-console-tab="security">Security</button>
+              <button class="console-tab" type="button" role="tab" aria-selected="false" data-console-tab="ai">AI &amp; Data</button>
+            </div>
+
+            <div class="console-panel" id="consolePanel">
+              <div class="code-line"><span>mobile.engineering</span><b>Flutter · Dart · Bloc</b></div>
+              <div class="code-line"><span>backend.systems</span><b>NestJS · FastAPI</b></div>
+              <div class="code-line"><span>application.security</span><b>WAF · DDoS · RBAC</b></div>
+              <div class="code-line"><span>ai.integration</span><b>RAG · ChromaDB · LLMs</b></div>
+            </div>
+
+            <div class="signal-box">
+              <div class="signal-head mono">
+                <span>BUILD / IMPROVE / SECURE</span>
+                <span class="signal-status">READY TO SHIP</span>
+              </div>
+              <div class="signal-bars" aria-hidden="true">
+                <i style="--h:36%"></i><i style="--h:61%"></i><i style="--h:48%"></i>
+                <i style="--h:82%"></i><i style="--h:67%"></i><i style="--h:100%"></i>
+                <i style="--h:76%"></i><i style="--h:91%"></i><i style="--h:59%"></i>
+                <i style="--h:85%"></i><i style="--h:71%"></i><i style="--h:94%"></i>
+              </div>
+            </div>
           </div>
-          <div class="float-tag right">shipping practical solutions <em>↗</em></div>
         </div>
       </div>
-      <div class="scroll-note">SCROLL TO EXPLORE</div>
+
+      <a class="scroll-note mono" href="#about" aria-label="Scroll to about section">
+        <span>Scroll to explore</span>
+      </a>
     </section>
 
-    <div class="stack-strip"><div class="container stack-inner"><span class="stack-label">TOOLS I WORK WITH</span><div class="stack-list"><span>Flutter / Dart</span><span>Bloc / Cubit</span><span>React / Next.js</span><span>NestJS / Node.js</span><span>Python / FastAPI</span><span>Redis</span><span>Docker</span><span>ChromaDB</span></div></div></div>
+    <!-- Stack Marquee -->
+    <section class="stack-strip" aria-label="Core technologies">
+      <div class="container stack-inner">
+        <span class="stack-label mono">Core Stack</span>
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+            <div class="stack-list">
+              <span>Flutter / Dart</span>
+              <span>Bloc / Cubit</span>
+              <span>Clean Architecture</span>
+              <span>React / Next.js</span>
+              <span>TypeScript</span>
+              <span>NestJS / Node.js</span>
+              <span>Python / FastAPI</span>
+              <span>Redis</span>
+              <span>Docker</span>
+              <span>ChromaDB</span>
+              <span>Prometheus / Grafana</span>
+            </div>
+            <div class="stack-list" aria-hidden="true">
+              <span>Flutter / Dart</span>
+              <span>Bloc / Cubit</span>
+              <span>Clean Architecture</span>
+              <span>React / Next.js</span>
+              <span>TypeScript</span>
+              <span>NestJS / Node.js</span>
+              <span>Python / FastAPI</span>
+              <span>Redis</span>
+              <span>Docker</span>
+              <span>ChromaDB</span>
+              <span>Prometheus / Grafana</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- About -->
     <section class="section" id="about">
       <div class="container about-grid">
-        <div class="about-aside reveal"><div class="eyebrow">01 / ABOUT</div><div class="big-index">01</div></div>
+        <div class="about-aside reveal">
+          <div class="eyebrow">01 / ABOUT</div>
+          <div class="big-index" aria-hidden="true">01</div>
+          <p class="aside-note">Damascus University graduate focused on clean architecture, resilient systems, and human-centered interfaces.</p>
+        </div>
+
         <div class="about-copy reveal">
-          <h3>I enjoy working where product engineering, system design, and security meet.</h3>
-          <p>My professional experience is centered on Flutter applications across transportation, e-commerce, and enterprise communication. I build maintainable application structures with Clean Architecture and Bloc/Cubit, integrate REST APIs, and pay attention to performance and offline behavior.</p>
-          <p>Beyond mobile development, I work with React, Next.js, NestJS, and FastAPI. My project work also includes a reverse-proxy Web Application Firewall, RAG-based exercise retrieval, and multimodal meal analysis using GPT-4o.</p>
-          <p>I value clear architecture, practical problem-solving, secure implementation, and collaboration across product, design, backend, and QA teams. I am open to software engineering opportunities and relocation to the Gulf region.</p>
+          <h2>I enjoy working where product engineering, system design, and security meet.</h2>
+          <p>
+            My professional experience is centered on Flutter applications across transportation, e-commerce,
+            and enterprise communication. I build maintainable application structures with Clean Architecture
+            and Bloc/Cubit, integrate REST APIs, and pay close attention to runtime performance and offline reliability.
+          </p>
+          <p>
+            Beyond mobile development, I work across the full stack with React, Next.js, NestJS, and FastAPI.
+            My engineering projects include a reverse-proxy Web Application Firewall, RAG-based exercise retrieval
+            over ChromaDB, and multimodal meal analysis powered by GPT-4o Vision.
+          </p>
+          <p>
+            I value clear architecture, practical problem-solving, defensive engineering, and collaborative delivery
+            across product, design, backend, and QA teams. I am open to software engineering opportunities and
+            relocation to the Gulf region.
+          </p>
+
           <div class="about-highlights">
-            <div class="highlight"><strong>Mobile-first</strong><span>Production Flutter apps</span></div>
-            <div class="highlight"><strong>End-to-end</strong><span>Web, APIs & data</span></div>
-            <div class="highlight"><strong>Security-aware</strong><span>Defensive engineering</span></div>
+            <div class="highlight spotlight-card">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="6" y="2.5" width="12" height="19" rx="2" /><path d="M10 18.5h4" />
+                </svg>
+              </div>
+              <strong>Mobile-first</strong>
+              <span>Production Flutter apps with offline-first persistence</span>
+            </div>
+
+            <div class="highlight spotlight-card">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 7h16M4 12h16M4 17h10" />
+                </svg>
+              </div>
+              <strong>End-to-end</strong>
+              <span>Web interfaces, APIs, queues, and data stores</span>
+            </div>
+
+            <div class="highlight spotlight-card">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+                </svg>
+              </div>
+              <strong>Security-aware</strong>
+              <span>CompTIA Security+ certified defensive mindset</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Projects -->
     <section class="section projects-section" id="projects">
       <div class="container">
-        <div class="section-head reveal"><div><div class="eyebrow">02 / SELECTED WORK</div><h2>Projects with a <span class="accent">purpose.</span></h2></div><p>A selection of professional work and personal projects spanning mobile products, full-stack systems, AI integration, and application security.</p></div>
-        <div class="project-filters reveal" role="group" aria-label="Filter projects">
-          <button class="filter-btn active" data-filter="all">All projects</button>
-          <button class="filter-btn" data-filter="security">Security</button>
-          <button class="filter-btn" data-filter="ai">AI & data</button>
-          <button class="filter-btn" data-filter="fullstack">Full-stack</button>
-          <button class="filter-btn" data-filter="mobile">Mobile</button>
-          <button class="filter-btn" data-filter="professional">Professional work</button>
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">02 / SELECTED WORK</div>
+            <h2>Projects with a <span class="accent">purpose.</span></h2>
+          </div>
+          <p>A curated portfolio of professional work and personal engineering systems spanning mobile products, full-stack platforms, AI integration, and security.</p>
+        </div>
+
+        <div class="project-toolbar reveal">
+          <div class="project-filters" role="group" aria-label="Filter projects by category">
+            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">
+              All projects <span class="filter-count">10</span>
+            </button>
+            <button class="filter-btn" type="button" data-filter="security" aria-pressed="false">
+              Security <span class="filter-count">2</span>
+            </button>
+            <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">
+              AI &amp; data <span class="filter-count">1</span>
+            </button>
+            <button class="filter-btn" type="button" data-filter="fullstack" aria-pressed="false">
+              Full-stack <span class="filter-count">5</span>
+            </button>
+            <button class="filter-btn" type="button" data-filter="mobile" aria-pressed="false">
+              Mobile <span class="filter-count">7</span>
+            </button>
+            <button class="filter-btn" type="button" data-filter="professional" aria-pressed="false">
+              Professional <span class="filter-count">4</span>
+            </button>
+          </div>
+          <div class="project-counter mono" id="projectCounter">Showing 10 of 10</div>
         </div>
 
         <div class="project-grid" id="projectGrid">
-          <article class="project-card reveal" data-category="security fullstack">
-            <div class="project-art art-waf"><div class="art-kicker">01 / APPLICATION SECURITY</div><div class="art-title">WAF & DDoS<br>Protection</div><div class="art-caption">TRAFFIC CONTROL · THREAT SIGNALS</div>
-              <svg class="shield" viewBox="0 0 100 120" fill="none" aria-hidden="true"><path d="M50 5 88 20v31c0 27-16 48-38 62C28 99 12 78 12 51V20L50 5Z" stroke="currentColor" stroke-width="4"/><path d="m31 58 13 13 26-29" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 17v14" stroke="currentColor" stroke-width="2" opacity=".5"/></svg>
-              <div class="mini-window"><div class="mini-head"><i></i><i></i><i></i></div><div class="mini-line green"></div><div class="mini-line"></div><div class="mini-line short"></div><svg class="mini-chart" viewBox="0 0 100 42" preserveAspectRatio="none"><path d="M0 34 13 28 24 31 36 12 48 19 60 6 72 20 84 10 100 3" fill="none" stroke="#c8f169" stroke-width="2"/><path d="M0 42V34L13 28 24 31 36 12 48 19 60 6 72 20 84 10 100 3V42Z" fill="rgba(200,241,105,.10)"/></svg></div>
+          <!-- 01 WAF -->
+          <article class="project-card spotlight-card reveal" data-category="security fullstack">
+            <div class="project-banner banner-security">
+              <div class="banner-top">
+                <span class="banner-index mono">01 · APPLICATION SECURITY</span>
+                <span class="banner-badge">Live Demo</span>
+              </div>
+              <div class="banner-visual">
+                <div class="banner-title">WAF &amp; DDoS Protection</div>
+                <div class="banner-sub mono">TRAFFIC CONTROL · THREAT SIGNALS</div>
+              </div>
+              <svg class="banner-glyph" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <path d="M60 10 102 27v33c0 28-18 49-42 60C36 109 18 88 18 60V27L60 10Z" stroke="currentColor" stroke-width="2.5" />
+                <path d="m41 61 13 13 26-29" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
             </div>
-            <div class="project-body"><div class="project-overline"><span class="project-type">SECURITY ENGINEERING</span><span>PERSONAL PROJECT</span></div><h3>WAF & DDoS Protection System</h3><p>A reverse-proxy Web Application Firewall designed to mitigate abusive traffic using layered rate limiting, per-IP connection controls, and behavioral bot detection. Includes an attack simulator and observability dashboards.</p><div class="project-tags"><span>NestJS</span><span>Redis</span><span>Next.js</span><span>Prometheus</span><span>Grafana</span><span>Docker</span></div><div class="project-links"><a href="https://github.com/mohammad-alshiekh/WFA_DDOS_protection_system" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a><a href="https://wfaddosprotectionsystem.vercel.app" target="_blank" rel="noopener noreferrer">Live demo ↗</a></div></div>
+            <div class="project-body">
+              <div class="project-overline">
+                <span class="project-type">SECURITY ENGINEERING</span>
+                <span>PERSONAL PROJECT</span>
+              </div>
+              <h3>WAF &amp; DDoS Protection System</h3>
+              <p>A reverse-proxy Web Application Firewall designed to mitigate abusive traffic using layered rate limiting, per-IP connection controls, and behavioral bot detection. Includes an attack simulator and observability dashboards.</p>
+              <div class="project-tags">
+                <span>NestJS</span><span>Redis</span><span>Next.js</span><span>Prometheus</span><span>Grafana</span><span>Docker</span>
+              </div>
+              <div class="project-links">
+                <a class="link-pill" href="https://github.com/mohammad-alshiekh/WFA_DDOS_protection_system" target="_blank" rel="noopener noreferrer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  GitHub repository
+                </a>
+                <a class="link-pill primary" href="https://wfaddosprotectionsystem.vercel.app" target="_blank" rel="noopener noreferrer">
+                  Live demo
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+                </a>
+              </div>
+            </div>
           </article>
 
-          <article class="project-card reveal" data-category="ai mobile fullstack">
-            <div class="project-art art-gym"><div class="art-kicker">02 / AI · FITNESS TECHNOLOGY</div><div class="art-title">GYM BRO</div><div class="art-caption">TRAINING INTELLIGENCE · NUTRITION</div><div class="phone-shell"><div class="phone-dot"></div><div class="phone-row"></div><div class="phone-row" style="width:70%"></div><div class="phone-row" style="width:48%;background:rgba(200,241,105,.45)"></div></div><div class="mini-window"><div class="mini-head"><i></i><i></i><i></i></div><div class="mini-line green"></div><div class="stat-pills"><i></i><i></i><i></i></div><div class="mini-line"></div><div class="mini-line short"></div></div></div>
-            <div class="project-body"><div class="project-overline"><span class="project-type">AI-POWERED MOBILE PRODUCT</span><span>GRADUATION PROJECT · TEAM OF 5</span></div><h3>GYM BRO — AI Training & Nutrition</h3><p>A fitness platform combining AI-generated workout plans, meal tracking, coach subscriptions, and QR gym check-in. The AI service uses RAG over 873 exercises with ChromaDB and constrained structured outputs; GPT-4o Vision supports photo-based meal analysis.</p><div class="project-tags"><span>Flutter</span><span>GetX</span><span>FastAPI</span><span>ChromaDB</span><span>OpenAI</span><span>Next.js</span></div><div class="project-links"><a href="https://github.com/mohammad-alshiekh/GymPro_Dashboard" target="_blank" rel="noopener noreferrer">Public dashboard code ↗</a><a href="https://gym-pro-dashboard-nine.vercel.app" target="_blank" rel="noopener noreferrer">Dashboard demo ↗</a></div><div class="project-footnote">The linked repository is the publicly available dashboard component, not the complete mobile app and AI backend.</div></div>
+          <!-- 02 GYM BRO -->
+          <article class="project-card spotlight-card reveal" data-category="ai mobile fullstack">
+            <div class="project-banner banner-ai">
+              <div class="banner-top">
+                <span class="banner-index mono">02 · AI &amp; FITNESS TECH</span>
+                <span class="banner-badge">Live Demo</span>
+              </div>
+              <div class="banner-visual">
+                <div class="banner-title">GYM BRO</div>
+                <div class="banner-sub mono">RAG WORKOUTS · VISION NUTRITION</div>
+              </div>
+              <svg class="banner-glyph" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <circle cx="60" cy="60" r="36" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6" />
+                <circle cx="60" cy="24" r="6" fill="currentColor" />
+                <circle cx="91" cy="78" r="6" fill="currentColor" />
+                <circle cx="29" cy="78" r="6" fill="currentColor" />
+                <path d="M60 24 91 78 29 78Z" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-overline">
+                <span class="project-type">AI-POWERED MOBILE PRODUCT</span>
+                <span>GRADUATION · TEAM OF 5</span>
+              </div>
+              <h3>GYM BRO — AI Training &amp; Nutrition</h3>
+              <p>A fitness platform combining AI-generated workout plans, meal tracking, coach subscriptions, and QR gym check-in. The AI service uses RAG over 873 exercises with ChromaDB and constrained structured outputs; GPT-4o Vision supports photo-based meal analysis.</p>
+              <div class="project-tags">
+                <span>Flutter</span><span>GetX</span><span>FastAPI</span><span>ChromaDB</span><span>OpenAI</span><span>Next.js</span>
+              </div>
+              <div class="project-links">
+                <a class="link-pill" href="https://github.com/mohammad-alshiekh/GymPro_Dashboard" target="_blank" rel="noopener noreferrer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  Public dashboard code
+                </a>
+                <a class="link-pill primary" href="https://gym-pro-dashboard-nine.vercel.app" target="_blank" rel="noopener noreferrer">
+                  Dashboard demo
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+                </a>
+              </div>
+              <div class="card-note">The linked repository is the publicly available dashboard component, not the complete mobile app and AI backend.</div>
+            </div>
           </article>
 
-          <article class="project-card reveal" data-category="fullstack">
-            <div class="project-art art-cmcs"><div class="art-kicker">03 / CIVIC TECHNOLOGY</div><div class="art-title">Complaint<br>Management</div><div class="art-caption">MULTI-AGENCY WORKFLOW</div><div class="mini-window"><div class="mini-head"><i></i><i></i><i></i></div><div class="stat-pills"><i></i><i></i><i></i></div><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-line green"></div></div></div>
-            <div class="project-body"><div class="project-overline"><span class="project-type">FULL-STACK WEB PLATFORM</span><span>PUBLIC REPOSITORY</span></div><h3>Complaint Management System (CMCS)</h3><p>A platform for managing citizen complaints across government entities. Supports role-based access, multi-role workflows, complaint lifecycle tracking, analytics dashboards, advanced filtering, and file attachments.</p><div class="project-tags"><span>Next.js</span><span>TypeScript</span><span>RBAC</span><span>Analytics</span><span>REST APIs</span></div><div class="project-links"><a href="https://github.com/mohammad-alshiekh/complaints_management" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div></div>
+          <!-- 03 CMCS -->
+          <article class="project-card spotlight-card reveal" data-category="fullstack">
+            <div class="project-banner banner-civic">
+              <div class="banner-top">
+                <span class="banner-index mono">03 · CIVIC TECHNOLOGY</span>
+                <span class="banner-badge">Open Source</span>
+              </div>
+              <div class="banner-visual">
+                <div class="banner-title">Complaint Management</div>
+                <div class="banner-sub mono">MULTI-AGENCY RBAC WORKFLOW</div>
+              </div>
+              <svg class="banner-glyph" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <rect x="20" y="24" width="80" height="72" rx="12" stroke="currentColor" stroke-width="2.5" />
+                <path d="M20 44h80M46 44v52" stroke="currentColor" stroke-width="2" />
+                <path d="M58 60h28M58 74h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-overline">
+                <span class="project-type">FULL-STACK WEB PLATFORM</span>
+                <span>PUBLIC REPOSITORY</span>
+              </div>
+              <h3>Complaint Management System (CMCS)</h3>
+              <p>A platform for managing citizen complaints across government entities. Supports role-based access, multi-role workflows, complaint lifecycle tracking, analytics dashboards, advanced filtering, and file attachments.</p>
+              <div class="project-tags">
+                <span>Next.js</span><span>TypeScript</span><span>RBAC</span><span>Analytics</span><span>REST APIs</span>
+              </div>
+              <div class="project-links">
+                <a class="link-pill" href="https://github.com/mohammad-alshiekh/complaints_management" target="_blank" rel="noopener noreferrer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  GitHub repository
+                </a>
+              </div>
+            </div>
           </article>
 
-          <article class="project-card reveal" data-category="fullstack">
-            <div class="project-art art-commerce"><div class="art-kicker">04 / BACKEND ENGINEERING</div><div class="art-title">Commerce at<br>concurrency</div><div class="art-caption">ORDER FLOW · QUEUES · DATA INTEGRITY</div><div class="product-tiles"><i></i><i></i><i></i></div></div>
-            <div class="project-body"><div class="project-overline"><span class="project-type">FULL-STACK E-COMMERCE</span><span>PUBLIC REPOSITORY</span></div><h3>Concurrent E-Commerce Platform</h3><p>A full-stack commerce system exploring optimistic locking to prevent overselling, Redis-backed asynchronous queues, invoice generation, and concurrency controls for resource-intensive operations.</p><div class="project-tags"><span>NestJS</span><span>Next.js</span><span>MySQL</span><span>Redis</span><span>Bull</span><span>TypeORM</span></div><div class="project-links"><a href="https://github.com/mohammad-alshiekh/parallel-programming-" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div></div>
+          <!-- 04 Commerce -->
+          <article class="project-card spotlight-card reveal" data-category="fullstack">
+            <div class="project-banner banner-commerce">
+              <div class="banner-top">
+                <span class="banner-index mono">04 · BACKEND ENGINEERING</span>
+                <span class="banner-badge">Open Source</span>
+              </div>
+              <div class="banner-visual">
+                <div class="banner-title">Commerce at Concurrency</div>
+                <div class="banner-sub mono">QUEUES · LOCKING · DATA INTEGRITY</div>
+              </div>
+              <svg class="banner-glyph" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <rect x="22" y="26" width="32" height="32" rx="8" stroke="currentColor" stroke-width="2.5" />
+                <rect x="66" y="26" width="32" height="32" rx="8" stroke="currentColor" stroke-width="2.5" />
+                <rect x="22" y="66" width="76" height="28" rx="8" stroke="currentColor" stroke-width="2.5" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-overline">
+                <span class="project-type">FULL-STACK E-COMMERCE</span>
+                <span>PUBLIC REPOSITORY</span>
+              </div>
+              <h3>Concurrent E-Commerce Platform</h3>
+              <p>A full-stack commerce system exploring optimistic locking to prevent overselling, Redis-backed asynchronous queues, invoice generation, and concurrency controls for resource-intensive operations.</p>
+              <div class="project-tags">
+                <span>NestJS</span><span>Next.js</span><span>MySQL</span><span>Redis</span><span>Bull</span><span>TypeORM</span>
+              </div>
+              <div class="project-links">
+                <a class="link-pill" href="https://github.com/mohammad-alshiekh/parallel-programming-" target="_blank" rel="noopener noreferrer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  GitHub repository
+                </a>
+              </div>
+            </div>
           </article>
 
-          <article class="project-card reveal" data-category="mobile professional">
-            <div class="project-art art-transport"><div class="art-kicker">05 / TRANSPORTATION</div><div class="art-title">Safferny</div><div class="art-caption">TRIP BOOKING · LIVE LOCATION</div><svg class="route-map" viewBox="0 0 250 160" fill="none" aria-hidden="true"><path d="M-5 30 48 40 76 12 116 45 155 36 196 75 250 60M-5 118 42 100 78 125 120 92 161 110 196 75 250 112" stroke="rgba(180,210,225,.16)" stroke-width="2"/><path d="M28 124C60 100 65 68 111 73S163 122 208 44" stroke="#8cb9ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 6"/><circle cx="28" cy="124" r="7" fill="#c8f169"/><circle cx="208" cy="44" r="7" fill="#8cb9ff"/><circle cx="111" cy="73" r="4" fill="#fff"/></svg></div>
-            <div class="project-body"><div class="project-overline"><span class="project-type">PROFESSIONAL EXPERIENCE</span><span>LAYER COMPANY</span></div><h3>Safferny — Transportation Platform</h3><p>Trip-booking and transportation workflows covering driver and route management, real-time location tracking, map integration, and offline-first functionality. Built with Clean Architecture and Bloc/Cubit, using Hive for local persistence.</p><div class="project-tags"><span>Flutter</span><span>Bloc / Cubit</span><span>Hive</span><span>Maps</span></div><div class="project-links"><span class="private-note">▣ Professional project · Source not public</span></div></div>
+          <!-- 05 Safferny -->
+          <article class="project-card spotlight-card reveal" data-category="mobile professional">
+            <div class="project-banner banner-transport">
+              <div class="banner-top">
+                <span class="banner-index mono">05 · TRANSPORTATION</span>
+                <span class="banner-badge">Production</span>
+              </div>
+              <div class="banner-visual">
+                <div class="banner-title">Safferny</div>
+                <div class="banner-sub mono">TRIP BOOKING · LIVE LOCATION</div>
+              </div>
+              <svg class="banner-glyph" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <path d="M24 90C46 72 48 48 72 52s20 34 26-22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 5" />
+                <circle cx="24" cy="90" r="6" fill="currentColor" />
+                <circle cx="98" cy="30" r="6" stroke="currentColor" stroke-width="2.5" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-overline">
+                <span class="project-type">PROFESSIONAL EXPERIENCE</span>
+                <span>LAYER COMPANY</span>
+              </div>
+              <h3>Safferny — Transportation Platform</h3>
+              <p>Trip-booking and transportation workflows covering driver and route management, real-time location tracking, map integration, and offline-first functionality. Built with Clean Architecture and Bloc/Cubit, using Hive for local persistence.</p>
+              <div class="project-tags">
+                <span>Flutter</span><span>Bloc / Cubit</span><span>Hive</span><span>Maps</span>
+              </div>
+              <div class="project-links">
+                <span class="private-note">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+                  Professional project · Source not public
+                </span>
+              </div>
+            </div>
           </article>
 
-          <article class="project-card reveal" data-category="mobile professional">
-            <div class="project-art art-chat"><div class="art-kicker">06 / ENTERPRISE COMMUNICATION</div><div class="art-title">Cryomain<br>Chat</div><div class="art-caption">SECURE TEAM COMMUNICATION</div><div class="chat-window"><div class="mini-head"><i></i><i></i><i></i></div><div class="bubble"></div><div class="bubble right"></div><div class="bubble" style="width:49%"></div><div class="bubble right" style="width:42%"></div></div></div>
-            <div class="project-body"><div class="project-overline"><span class="project-type">PROFESSIONAL EXPERIENCE</span><span>B-WIRE</span></div><h3>Cryomain Chat</h3><p>A secure internal communication application for the air separation and cryogenic industries. Delivered messaging, secure file sharing, user management, and inter-department collaboration with data security controls.</p><div class="project-tags"><span>Flutter</span><span>REST APIs</span><span>Enterprise Messaging</span></div><div class="project-links"><span class="private-note">▣ Professional project · Source not public</span></div></div>
+          <!-- 06 Cryomain Chat -->
+          <article class="project-card spotlight-card reveal" data-category="mobile professional">
+            <div class="project-banner project-banner--app banner-chat">
+              <div class="banner-top">
+                <span class="banner-index mono">06 · ENTERPRISE COMMS</span>
+                <span class="banner-badge">Live on Stores</span>
+              </div>
+              <div class="banner-app-row">
+                <img class="app-icon-img" src="assets/cryomain-icon.jpg" alt="Cryomain app icon" loading="lazy" />
+                <div class="banner-visual">
+                  <div class="banner-title">Cryomain Chat</div>
+                  <div class="banner-sub mono">SECURE ENTERPRISE MESSAGING</div>
+                </div>
+              </div>
+              <div class="app-shot-frame" aria-hidden="true">
+                <img src="assets/cryomain-shot-2.png" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-overline">
+                <span class="project-type">PROFESSIONAL EXPERIENCE</span>
+                <span>B-WIRE · PRODUCTION APP</span>
+              </div>
+              <h3>Cryomain Chat</h3>
+              <p>A secure internal communication platform built for the air separation and cryogenic industries. Delivered real-time messaging, document sharing, user management, and cross-department collaboration with strict data security controls.</p>
+              <div class="project-tags">
+                <span>Flutter</span><span>REST APIs</span><span>Enterprise Messaging</span><span>Secure Sharing</span>
+              </div>
+              <div class="project-links">
+                <a class="link-pill primary" href="https://apkpure.com/cryomain/com.line.cryomain" target="_blank" rel="noopener noreferrer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                  APKPure
+                </a>
+                <a class="link-pill" href="https://apps.apple.com/us/app/cryomain/id6464375035" target="_blank" rel="noopener noreferrer">
+                  App Store
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+                </a>
+              </div>
+            </div>
           </article>
 
-          <article class="project-card reveal" data-category="mobile professional">
-            <div class="project-art art-tailor"><div class="art-kicker">07 / DIGITAL COMMERCE</div><div class="art-title">Sakba</div><div class="art-caption">CUSTOM TAILORING · ORDER EXPERIENCE</div><div class="fabric-swatches"><i></i><i></i><i></i></div></div>
-            <div class="project-body"><div class="project-overline"><span class="project-type">PROFESSIONAL EXPERIENCE</span><span>B-WIRE</span></div><h3>Sakba — Digital Tailoring</h3><p>A digital platform modernizing traditional dishdasha tailoring. Customers can choose fabrics, customize garment specifications, and manage orders online through an end-to-end ordering experience.</p><div class="project-tags"><span>Flutter</span><span>REST APIs</span><span>Clean Architecture</span><span>TDD</span></div><div class="project-links"><span class="private-note">▣ Professional project · Source not public</span></div></div>
+          <!-- 07 Sakba -->
+          <article class="project-card spotlight-card reveal" data-category="mobile professional">
+            <div class="project-banner project-banner--app banner-tailor">
+              <div class="banner-top">
+                <span class="banner-index mono">07 · DIGITAL COMMERCE</span>
+                <span class="banner-badge">Google Play</span>
+              </div>
+              <div class="banner-app-row">
+                <img class="app-icon-img" src="assets/sakba-icon.png" alt="Sakba app icon" loading="lazy" />
+                <div class="banner-visual">
+                  <div class="banner-title">Sakba | سكبه</div>
+                  <div class="banner-sub mono">CUSTOM TAILORING · ORDER FLOW</div>
+                </div>
+              </div>
+              <div class="app-shot-frame" aria-hidden="true">
+                <img src="assets/sakba-shot-2.webp" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-overline">
+                <span class="project-type">PROFESSIONAL EXPERIENCE</span>
+                <span>B-WIRE · PRODUCTION APP</span>
+              </div>
+              <h3>Sakba — Digital Tailoring</h3>
+              <p>A smart digital tailoring platform modernizing traditional Kuwaiti dishdasha craftsmanship. Connects customers with certified tailors for fabric selection, custom measurements, gifting, and end-to-end order tracking.</p>
+              <div class="project-tags">
+                <span>Flutter</span><span>REST APIs</span><span>Clean Architecture</span><span>TDD</span>
+              </div>
+              <div class="project-links">
+                <a class="link-pill primary" href="https://play.google.com/store/apps/details?id=com.sakba" target="_blank" rel="noopener noreferrer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3A1.4 1.4 0 0 0 3 3.5v17a1.4 1.4 0 0 0 .6 1.2l.1.1 9.5-9.5v-.2L3.7 2.2l-.1.1Zm12.7 12.9-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1Zm-3.2-3.2L4.2 21c.4.4 1 .4 1.7 0l10.3-5.9-3.1-3.1Zm0-.2 3.1-3.1L5.9 2.9c-.7-.4-1.3-.4-1.7 0l8.9 8.9Z"/></svg>
+                  Google Play
+                </a>
+              </div>
+            </div>
           </article>
 
-          <article class="project-card reveal" data-category="fullstack professional">
-            <div class="project-art art-toys"><div class="art-kicker">08 / ONLINE RETAIL</div><div class="art-title">Toys-101</div><div class="art-caption">DISCOVER · CART · CHECKOUT</div><div class="toy-shapes"><i></i><i></i><i></i></div></div>
-            <div class="project-body"><div class="project-overline"><span class="project-type">E-COMMERCE PROJECT</span><span>ADDITIONAL WORK</span></div><h3>Toys-101 — E-Commerce</h3><p>An online shopping platform supporting product discovery, cart management, order placement, and secure online payments, with an emphasis on a straightforward shopping journey.</p><div class="project-tags"><span>E-Commerce</span><span>Payments</span><span>Shopping Cart</span></div><div class="project-links"><span class="private-note">▣ Project details from CV · No public repo linked</span></div></div>
+          <!-- 08 101 Toys -->
+          <article class="project-card spotlight-card reveal" data-category="mobile fullstack professional">
+            <div class="project-banner project-banner--app banner-retail">
+              <div class="banner-top">
+                <span class="banner-index mono">08 · ONLINE RETAIL</span>
+                <span class="banner-badge">Google Play</span>
+              </div>
+              <div class="banner-app-row">
+                <img class="app-icon-img" src="assets/toys101-icon.png" alt="101 Toys app icon" loading="lazy" />
+                <div class="banner-visual">
+                  <div class="banner-title">101 Toys</div>
+                  <div class="banner-sub mono">GIFT FINDER · CART · CHECKOUT</div>
+                </div>
+              </div>
+              <div class="app-shot-frame" aria-hidden="true">
+                <img src="assets/toys101-shot-2.webp" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-overline">
+                <span class="project-type">MOBILE &amp; E-COMMERCE</span>
+                <span>PUBLISHED APPLICATION</span>
+              </div>
+              <h3>101 Toys — E-Commerce Platform</h3>
+              <p>A bilingual Arabic/English toy shopping application featuring age-based discovery, interactive gift finder and registries, map-based address saving, OTP sign-in, and secure checkout with live order tracking.</p>
+              <div class="project-tags">
+                <span>E-Commerce</span><span>Bilingual</span><span>Gift Finder</span><span>Payments</span><span>Order Tracking</span>
+              </div>
+              <div class="project-links">
+                <a class="link-pill primary" href="https://play.google.com/store/apps/details?id=com.techgrowth.toys101" target="_blank" rel="noopener noreferrer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3A1.4 1.4 0 0 0 3 3.5v17a1.4 1.4 0 0 0 .6 1.2l.1.1 9.5-9.5v-.2L3.7 2.2l-.1.1Zm12.7 12.9-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1Zm-3.2-3.2L4.2 21c.4.4 1 .4 1.7 0l10.3-5.9-3.1-3.1Zm0-.2 3.1-3.1L5.9 2.9c-.7-.4-1.3-.4-1.7 0l8.9 8.9Z"/></svg>
+                  Google Play
+                </a>
+              </div>
+            </div>
           </article>
 
-          <article class="project-card reveal" data-category="mobile security">
-            <div class="project-art art-vault"><div class="art-kicker">09 / PRIVACY & SECURITY</div><div class="art-title">Secure Vault</div><div class="art-caption">LOCAL ENCRYPTION · PRIVATE DATA</div><div class="vault-circle"></div><div class="mini-window" style="width:45%;height:105px;right:20px;bottom:18px"><div class="mini-head"><i></i><i></i><i></i></div><div class="mini-line green"></div><div class="mini-line"></div><div class="mini-line short"></div></div></div>
-            <div class="project-body"><div class="project-overline"><span class="project-type">FLUTTER SIDE PROJECT</span><span>PUBLIC REPOSITORY</span></div><h3>Secure Vault — Password Manager</h3><p>A Flutter password manager documented with encrypted local storage, AES-256-GCM, secure key storage, biometric verification, and a privacy-focused offline design. Security claims should be assessed against the implementation, not the README alone.</p><div class="project-tags"><span>Flutter</span><span>BLoC / Cubit</span><span>Hive</span><span>AES-256-GCM</span><span>Secure Storage</span></div><div class="project-links"><a href="https://github.com/mohammad-alshiekh/secure_vault" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div></div>
+          <!-- 09 Secure Vault -->
+          <article class="project-card spotlight-card reveal" data-category="mobile security">
+            <div class="project-banner banner-vault">
+              <div class="banner-top">
+                <span class="banner-index mono">09 · PRIVACY &amp; SECURITY</span>
+                <span class="banner-badge">Open Source</span>
+              </div>
+              <div class="banner-visual">
+                <div class="banner-title">Secure Vault</div>
+                <div class="banner-sub mono">AES-256-GCM · OFFLINE PRIVACY</div>
+              </div>
+              <svg class="banner-glyph" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <circle cx="60" cy="60" r="36" stroke="currentColor" stroke-width="2.5" />
+                <circle cx="60" cy="60" r="18" stroke="currentColor" stroke-width="2.5" />
+                <path d="M60 24v12M60 84v12M24 60h12M84 60h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-overline">
+                <span class="project-type">FLUTTER SIDE PROJECT</span>
+                <span>PUBLIC REPOSITORY</span>
+              </div>
+              <h3>Secure Vault — Password Manager</h3>
+              <p>A Flutter password manager documented with encrypted local storage, AES-256-GCM, secure key storage, biometric verification, and a privacy-focused offline design. Security claims should be assessed against the implementation, not the README alone.</p>
+              <div class="project-tags">
+                <span>Flutter</span><span>BLoC / Cubit</span><span>Hive</span><span>AES-256-GCM</span><span>Secure Storage</span>
+              </div>
+              <div class="project-links">
+                <a class="link-pill" href="https://github.com/mohammad-alshiekh/secure_vault" target="_blank" rel="noopener noreferrer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  GitHub repository
+                </a>
+              </div>
+            </div>
           </article>
 
-          <article class="project-card reveal" data-category="mobile">
-            <div class="project-art art-todo"><div class="art-kicker">10 / PRODUCTIVITY</div><div class="art-title">ToDoAlp</div><div class="art-caption">TASKS · ROUTINES · INSIGHTS</div><div class="todo-list"><div class="todo-item"><i></i><span></span></div><div class="todo-item"><i></i><span></span></div><div class="todo-item"><i></i><span></span></div><div class="todo-item"><i></i><span></span></div></div></div>
-            <div class="project-body"><div class="project-overline"><span class="project-type">FLUTTER SIDE PROJECT</span><span>PUBLIC REPOSITORY</span></div><h3>ToDoAlp — Task Workspace</h3><p>A Flutter productivity application with task creation and editing, priority and category management, local persistence, notifications, search, filters, and progress analytics.</p><div class="project-tags"><span>Flutter</span><span>Dart</span><span>GetX</span><span>Hive</span><span>Local Notifications</span></div><div class="project-links"><a href="https://github.com/mohammad-alshiekh/ToDoApp" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div></div>
+          <!-- 10 ToDoAlp -->
+          <article class="project-card spotlight-card reveal" data-category="mobile">
+            <div class="project-banner banner-todo">
+              <div class="banner-top">
+                <span class="banner-index mono">10 · PRODUCTIVITY</span>
+                <span class="banner-badge">Open Source</span>
+              </div>
+              <div class="banner-visual">
+                <div class="banner-title">ToDoAlp</div>
+                <div class="banner-sub mono">TASKS · ROUTINES · INSIGHTS</div>
+              </div>
+              <svg class="banner-glyph" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <rect x="24" y="24" width="72" height="72" rx="14" stroke="currentColor" stroke-width="2.5" />
+                <path d="m42 52 7 7 15-15M70 54h14M42 74l7 7 15-15M70 76h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-overline">
+                <span class="project-type">FLUTTER SIDE PROJECT</span>
+                <span>PUBLIC REPOSITORY</span>
+              </div>
+              <h3>ToDoAlp — Task Workspace</h3>
+              <p>A Flutter productivity application with task creation and editing, priority and category management, local persistence, notifications, search, filters, and progress analytics.</p>
+              <div class="project-tags">
+                <span>Flutter</span><span>Dart</span><span>GetX</span><span>Hive</span><span>Local Notifications</span>
+              </div>
+              <div class="project-links">
+                <a class="link-pill" href="https://github.com/mohammad-alshiekh/ToDoApp" target="_blank" rel="noopener noreferrer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  GitHub repository
+                </a>
+              </div>
+            </div>
           </article>
         </div>
-        <p class="project-footnote">Project artwork on this page is custom illustrative UI artwork, not a screenshot of the production applications. Public repository links are provided where available; professional projects without public code are identified accordingly.</p>
+
+        <p class="project-footnote">
+          Published mobile applications display verified app icons, store screenshots, and direct store links; custom visual headers are used for architectural and private client systems.
+        </p>
       </div>
     </section>
 
+    <!-- Skills -->
     <section class="section" id="skills">
       <div class="container">
-        <div class="section-head reveal"><div><div class="eyebrow">03 / TECHNICAL EXPERTISE</div><h2>Tools for building<br><span class="accent">better systems.</span></h2></div><p>A balanced toolkit across client applications, backend services, secure engineering, observability, and AI integration.</p></div>
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">03 / TECHNICAL EXPERTISE</div>
+            <h2>Tools for building<br><span class="accent">better systems.</span></h2>
+          </div>
+          <p>A balanced toolkit across client applications, backend services, secure engineering, observability, and AI integration.</p>
+        </div>
+
         <div class="skills-grid">
-          <div class="skill-card reveal"><div class="skill-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18.5h4"/></svg></div><h3>Mobile Engineering</h3><p>Flutter, Dart, Bloc, Cubit, GetX, Dio, Firebase, Hive, SQLite, REST APIs, offline-first architecture.</p></div>
-          <div class="skill-card reveal"><div class="skill-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Web & Backend</h3><p>React, Next.js, TypeScript, Node.js, NestJS, Express, Python, FastAPI, RESTful service design.</p></div>
-          <div class="skill-card reveal"><div class="skill-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Application Security</h3><p>WAF design, DDoS mitigation, rate limiting, bot detection, JWT, RBAC, secure coding, vulnerability assessment.</p></div>
-          <div class="skill-card reveal"><div class="skill-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="5"/></svg></div><h3>AI & LLM Integration</h3><p>RAG, ChromaDB, semantic search, OpenAI and Claude APIs, structured outputs, multimodal integration.</p></div>
-          <div class="skill-card reveal"><div class="skill-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h3>Data & Infrastructure</h3><p>Redis, MySQL, MongoDB, SQLite, Docker, Prometheus, Grafana, Git, GitHub.</p></div>
-          <div class="skill-card reveal"><div class="skill-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m4 17 6-6 4 4 6-8"/><path d="M14 7h6v6"/></svg></div><h3>Engineering Practices</h3><p>Clean Architecture, SOLID, design patterns, dependency injection, TDD, unit testing, Agile collaboration.</p></div>
+          <div class="skill-card spotlight-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18.5h4"/></svg>
+            </div>
+            <h3>Mobile Engineering</h3>
+            <div class="skill-chips">
+              <span>Flutter</span><span>Dart</span><span>Bloc / Cubit</span><span>GetX</span><span>Dio</span><span>Firebase</span><span>Hive</span><span>SQLite</span><span>Offline-first</span>
+            </div>
+          </div>
+
+          <div class="skill-card spotlight-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <h3>Web &amp; Backend</h3>
+            <div class="skill-chips">
+              <span>React</span><span>Next.js</span><span>TypeScript</span><span>Node.js</span><span>NestJS</span><span>Express</span><span>Python</span><span>FastAPI</span><span>REST APIs</span>
+            </div>
+          </div>
+
+          <div class="skill-card spotlight-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Application Security</h3>
+            <div class="skill-chips">
+              <span>WAF Design</span><span>DDoS Mitigation</span><span>Rate Limiting</span><span>Bot Detection</span><span>JWT</span><span>RBAC</span><span>Secure Coding</span>
+            </div>
+          </div>
+
+          <div class="skill-card spotlight-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="5"/></svg>
+            </div>
+            <h3>AI &amp; LLM Integration</h3>
+            <div class="skill-chips">
+              <span>RAG</span><span>ChromaDB</span><span>Semantic Search</span><span>OpenAI API</span><span>Claude API</span><span>Structured Outputs</span><span>Multimodal</span>
+            </div>
+          </div>
+
+          <div class="skill-card spotlight-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+            </div>
+            <h3>Data &amp; Infrastructure</h3>
+            <div class="skill-chips">
+              <span>Redis</span><span>MySQL</span><span>MongoDB</span><span>SQLite</span><span>Docker</span><span>Prometheus</span><span>Grafana</span><span>Git / GitHub</span>
+            </div>
+          </div>
+
+          <div class="skill-card spotlight-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m4 17 6-6 4 4 6-8"/><path d="M14 7h6v6"/></svg>
+            </div>
+            <h3>Engineering Practices</h3>
+            <div class="skill-chips">
+              <span>Clean Architecture</span><span>SOLID</span><span>Design Patterns</span><span>Dependency Injection</span><span>TDD</span><span>Unit Testing</span><span>Agile</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Experience -->
     <section class="section" id="experience">
       <div class="container">
-        <div class="section-head reveal"><div><div class="eyebrow">04 / EXPERIENCE</div><h2>Where I've<br><span class="accent">contributed.</span></h2></div><p>Professional experience building production Flutter applications and collaborating with cross-functional engineering teams.</p></div>
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">04 / EXPERIENCE</div>
+            <h2>Where I've<br><span class="accent">contributed.</span></h2>
+          </div>
+          <p>Professional experience building production Flutter applications and collaborating with cross-functional engineering teams.</p>
+        </div>
+
         <div class="experience-wrap reveal">
-          <div class="experience-item"><div class="experience-date">APR 2025 — SEP 2025</div><div class="experience-main"><h3>Flutter Developer</h3><div class="company">Layer Company · Transportation & trip-management products</div><ul><li>Built trip booking, driver and route management workflows, including real-time location tracking and map integration.</li><li>Applied Clean Architecture and Bloc/Cubit; implemented offline-first persistence with Hive.</li><li>Profiled and optimized application performance and mentored junior developers through code reviews.</li></ul></div></div>
-          <div class="experience-item"><div class="experience-date">APR 2023 — JUN 2024</div><div class="experience-main"><h3>Flutter Developer</h3><div class="company">B-wire · Enterprise communication & digital commerce</div><ul><li>Built Cryomain Chat features for enterprise messaging, secure file sharing, user management, and interdepartmental collaboration.</li><li>Developed Sakba workflows for fabric selection, garment customization, and online order management.</li><li>Integrated REST APIs, applied Clean Architecture and TDD, and collaborated with design, backend, and QA teams.</li></ul></div></div>
+          <div class="experience-item">
+            <div class="experience-rail">
+              <span class="timeline-dot active" aria-hidden="true"></span>
+              <div class="experience-date mono">APR 2025 — SEP 2025</div>
+              <span class="duration-pill mono">6 MONTHS</span>
+            </div>
+            <div class="experience-main">
+              <h3>Flutter Developer</h3>
+              <div class="company">Layer Company · Transportation &amp; trip-management products</div>
+              <ul>
+                <li>Built trip booking, driver and route management workflows, including real-time location tracking and map integration.</li>
+                <li>Applied Clean Architecture and Bloc/Cubit; implemented offline-first persistence with Hive.</li>
+                <li>Profiled and optimized application performance and mentored junior developers through code reviews.</li>
+              </ul>
+              <div class="exp-docs">
+                <button class="exp-doc-btn mono" type="button" data-cert-id="layer-experience">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+                  Experience Certificate
+                </button>
+                <button class="exp-doc-btn mono" type="button" data-cert-id="layer-recommendation">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15l-3.5 2 .7-3.9L6 10.2l4-.6L12 6l2 3.6 4 .6-3.2 2.9.7 3.9Z"/></svg>
+                  Recommendation Letter
+                </button>
+                <button class="exp-doc-btn mono" type="button" data-cert-id="layer-appreciation">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13.5-1 7 4-2 4 2-1-7"/></svg>
+                  Appreciation Award
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="experience-item">
+            <div class="experience-rail">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="experience-date mono">APR 2023 — JUN 2024</div>
+              <span class="duration-pill mono">1 YEAR 3 MOS</span>
+            </div>
+            <div class="experience-main">
+              <h3>Flutter Developer</h3>
+              <div class="company">B-wire · Enterprise communication &amp; digital commerce</div>
+              <ul>
+                <li>Built Cryomain Chat features for enterprise messaging, secure file sharing, user management, and interdepartmental collaboration.</li>
+                <li>Developed Sakba workflows for fabric selection, garment customization, and online order management.</li>
+                <li>Integrated REST APIs, applied Clean Architecture and TDD, and collaborated with design, backend, and QA teams.</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Education & Credentials -->
     <section class="section" id="education">
       <div class="container">
-        <div class="section-head reveal"><div><div class="eyebrow">05 / EDUCATION & CREDENTIALS</div><h2>Learning is part<br><span class="accent">of the work.</span></h2></div></div>
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">05 / EDUCATION &amp; CREDENTIALS</div>
+            <h2>Learning is part<br><span class="accent">of the work.</span></h2>
+          </div>
+        </div>
+
         <div class="bottom-grid">
-          <div class="info-panel reveal"><div class="eyebrow">EDUCATION</div><h3>B.Sc. in Information Technology Engineering and Computer Science</h3><p>Damascus University · Damascus, Syria</p></div>
-          <div class="info-panel reveal"><div class="eyebrow">CERTIFICATIONS & LANGUAGES</div><h3>Credentials</h3><p>CompTIA Security+ (2025) · Huawei Certified ICT Associate — HCIA (2024)</p><div class="cert-list"><span>ARABIC · NATIVE</span><span>ENGLISH · B2</span><span>OPEN TO GULF RELOCATION</span></div></div>
+          <div class="info-panel spotlight-card reveal">
+            <div class="eyebrow">EDUCATION</div>
+            <h3>B.Sc. in Information Technology Engineering and Computer Science</h3>
+            <p>Damascus University · Damascus, Syria</p>
+            <div class="cert-list">
+              <span>SOFTWARE ENGINEERING</span>
+              <span>SYSTEM ARCHITECTURE</span>
+              <span>SECURITY FUNDAMENTALS</span>
+            </div>
+          </div>
+
+          <div class="info-panel spotlight-card reveal">
+            <div class="eyebrow">CERTIFICATIONS &amp; LANGUAGES</div>
+            <h3>Credentials</h3>
+            <ul class="credential-list">
+              <li class="credential-item">
+                <div>
+                  <strong>CompTIA Security+</strong>
+                  <span>CompTIA · 2025</span>
+                </div>
+                <span class="cred-tag mono">CERTIFIED</span>
+              </li>
+              <li class="credential-item">
+                <div>
+                  <strong>Cyber Security 101 Learning Path</strong>
+                  <span>TryHackMe · Jun 2025 · 19h 10m</span>
+                </div>
+                <div class="cred-actions">
+                  <button class="cred-link mono" type="button" data-cert-id="thm-cyber-security-101">
+                    View
+                  </button>
+                </div>
+              </li>
+              <li class="credential-item">
+                <div>
+                  <strong>Pre Security Learning Path</strong>
+                  <span>TryHackMe · Dec 2026 · 19h 10m</span>
+                </div>
+                <div class="cred-actions">
+                  <button class="cred-link mono" type="button" data-cert-id="thm-pre-security">
+                    View
+                  </button>
+                  <a class="cred-link cred-link--subtle mono" href="https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-DMJFVKL4IC.pdf" target="_blank" rel="noopener noreferrer">
+                    PDF
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+                  </a>
+                </div>
+              </li>
+              <li class="credential-item">
+                <div>
+                  <strong>Huawei Certified ICT Associate (HCIA)</strong>
+                  <span>Syrian Computer Society · Jun–Aug 2025 · 51 hrs</span>
+                </div>
+                <div class="cred-actions">
+                  <button class="cred-link mono" type="button" data-cert-id="hcia-scs">
+                    View
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <div class="cert-list">
+              <span>ARABIC · NATIVE</span>
+              <span>ENGLISH · B2</span>
+              <span>OPEN TO GULF RELOCATION</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cert-showcase reveal">
+          <div class="cert-showcase-head">
+            <div>
+              <div class="eyebrow">VERIFIED DOCUMENTS</div>
+              <h3>Certificates &amp; Experience Letters</h3>
+            </div>
+            <p class="mono">CLICK ANY CARD TO INSPECT FULL DOCUMENT</p>
+          </div>
+
+          <div class="cert-grid">
+            <button class="cert-card spotlight-card" type="button" data-cert-id="thm-pre-security">
+              <div class="cert-thumb">
+                <img src="assets/certificates/thm-pre-security.webp" alt="TryHackMe Pre Security Learning Path certificate" loading="lazy" />
+                <span class="cert-zoom mono">Inspect</span>
+              </div>
+              <div class="cert-meta">
+                <span class="cert-issuer mono">TRYHACKME · DEC 2026</span>
+                <strong>Pre Security Learning Path</strong>
+                <small>19h 10m · Networking, Linux &amp; Security</small>
+              </div>
+            </button>
+
+            <button class="cert-card spotlight-card" type="button" data-cert-id="thm-cyber-security-101">
+              <div class="cert-thumb">
+                <img src="assets/certificates/thm-cyber-security-101.webp" alt="TryHackMe Cyber Security 101 Learning Path certificate" loading="lazy" />
+                <span class="cert-zoom mono">Inspect</span>
+              </div>
+              <div class="cert-meta">
+                <span class="cert-issuer mono">TRYHACKME · JUN 2025</span>
+                <strong>Cyber Security 101 Learning Path</strong>
+                <small>19h 10m · Offensive &amp; Defensive Foundations</small>
+              </div>
+            </button>
+
+            <button class="cert-card spotlight-card" type="button" data-cert-id="hcia-scs">
+              <div class="cert-thumb cert-thumb--doc">
+                <img src="assets/certificates/hcia-scs-attendance.webp" alt="HCIA Huawei Certified ICT Associate certificate from Syrian Computer Society" loading="lazy" />
+                <span class="cert-zoom mono">Inspect</span>
+              </div>
+              <div class="cert-meta">
+                <span class="cert-issuer mono">HUAWEI / SCS · AUG 2025</span>
+                <strong>HCIA — ICT Associate Training</strong>
+                <small>51 Hours · Serial 011-01-09897</small>
+              </div>
+            </button>
+
+            <button class="cert-card spotlight-card" type="button" data-cert-id="layer-experience">
+              <div class="cert-thumb cert-thumb--portrait">
+                <img src="assets/certificates/layer-experience-en.webp" alt="Layer Technologies Flutter Developer Experience Certificate" loading="lazy" />
+                <span class="cert-zoom mono">EN / AR</span>
+              </div>
+              <div class="cert-meta">
+                <span class="cert-issuer mono">LAYER TECH · APR–SEP 2025</span>
+                <strong>Experience Certificate (EN &amp; AR)</strong>
+                <small>Flutter Mobile Developer · Official Stamp</small>
+              </div>
+            </button>
+
+            <button class="cert-card spotlight-card" type="button" data-cert-id="layer-recommendation">
+              <div class="cert-thumb cert-thumb--doc">
+                <img src="assets/certificates/layer-recommendation.webp" alt="Layer Technologies Recommendation Letter" loading="lazy" />
+                <span class="cert-zoom mono">Inspect</span>
+              </div>
+              <div class="cert-meta">
+                <span class="cert-issuer mono">LAYER TECH · APR–SEP 2025</span>
+                <strong>Recommendation Letter</strong>
+                <small>Flutter Developer · Signed &amp; Stamped</small>
+              </div>
+            </button>
+
+            <button class="cert-card spotlight-card" type="button" data-cert-id="layer-appreciation">
+              <div class="cert-thumb cert-thumb--doc">
+                <img src="assets/certificates/layer-appreciation.webp" alt="Layer Technologies Certificate of Appreciation" loading="lazy" />
+                <span class="cert-zoom mono">Inspect</span>
+              </div>
+              <div class="cert-meta">
+                <span class="cert-issuer mono">LAYER TECH · JUN 2025</span>
+                <strong>Certificate of Appreciation</strong>
+                <small>Recognition for Team &amp; Delivery Impact</small>
+              </div>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Contact -->
     <section class="contact-section" id="contact">
-      <div class="container"><div class="contact-box reveal"><div class="eyebrow">06 / CONTACT</div><h2>Have a meaningful problem to solve?</h2><p>I'm interested in software engineering opportunities where I can contribute to mobile products, full-stack systems, and secure application development.</p><div class="contact-actions"><a class="btn btn-primary" href="mailto:mohamad.alshiekh23@gmail.com">Email me ↗</a><a class="btn btn-ghost" href="tel:+963962451848">+963 962 451 848</a><a class="btn btn-ghost" href="https://github.com/mohammad-alshiekh" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div></div></div>
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="eyebrow">06 / CONTACT</div>
+          <h2>Have a meaningful problem to solve?</h2>
+          <p>I'm interested in software engineering opportunities where I can contribute to mobile products, full-stack systems, and secure application development.</p>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:mohamad.alshiekh23@gmail.com">
+              Email me
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+            </a>
+            <button class="btn btn-ghost" type="button" data-copy="mohamad.alshiekh23@gmail.com">
+              Copy mohamad.alshiekh23@gmail.com
+            </button>
+            <a class="btn btn-ghost" href="tel:+963962451848">+963 962 451 848</a>
+            <a class="btn btn-ghost" href="https://github.com/mohammad-alshiekh" target="_blank" rel="noopener noreferrer">
+              GitHub profile
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer><div class="container footer-inner"><span>© <span id="year">2026</span> MOHAMAD ALSHIEKH · BUILT WITH INTENTION.</span><div class="footer-links"><a href="#top">Back to top ↑</a><a href="mailto:mohamad.alshiekh23@gmail.com">Email</a><a href="https://github.com/mohammad-alshiekh" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></footer>
+  <footer>
+    <div class="container footer-inner">
+      <span class="mono">© <span id="year">2026</span> MOHAMAD ALSHIEKH · BUILT WITH INTENTION.</span>
+      <div class="footer-links mono">
+        <a href="#top">Back to top ↑</a>
+        <a href="mailto:mohamad.alshiekh23@gmail.com">Email</a>
+        <a href="https://github.com/mohammad-alshiekh" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
 
-  <script>
-    document.documentElement.classList.add('js-ready');
-    // Mobile navigation
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-    }));
+  <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" hidden>
+    <div class="cert-modal-backdrop" data-cert-close></div>
+    <div class="cert-modal-dialog">
+      <div class="cert-modal-head">
+        <div class="cert-modal-info">
+          <span class="cert-modal-issuer mono" id="certModalIssuer"></span>
+          <h3 id="certModalTitle"></h3>
+        </div>
+        <div class="cert-modal-controls">
+          <div class="cert-lang-switch" id="certLangSwitch" hidden>
+            <button class="cert-lang-btn active" type="button" data-cert-lang="en">EN</button>
+            <button class="cert-lang-btn" type="button" data-cert-lang="ar">AR</button>
+          </div>
+          <a class="cred-link mono" id="certModalExternal" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            PDF
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+          </a>
+          <button class="cert-nav-btn" id="certPrev" type="button" aria-label="Previous certificate">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button class="cert-nav-btn" id="certNext" type="button" aria-label="Next certificate">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button class="cert-close-btn" type="button" data-cert-close aria-label="Close document viewer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="cert-modal-body">
+        <img id="certModalImage" src="" alt="" />
+      </div>
+      <div class="cert-modal-foot mono">
+        <span id="certModalCaption"></span>
+        <span id="certModalCounter"></span>
+      </div>
+    </div>
+  </div>
 
-    // Compact header on scroll
-    const header = document.querySelector('.site-header');
-    const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 20);
-    updateHeader();
-    window.addEventListener('scroll', updateHeader, { passive: true });
-
-    // Project filters
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-    filterButtons.forEach(button => button.addEventListener('click', () => {
-      filterButtons.forEach(item => item.classList.remove('active'));
-      button.classList.add('active');
-      const filter = button.dataset.filter;
-      projectCards.forEach(card => {
-        const categories = card.dataset.category.split(' ');
-        card.hidden = filter !== 'all' && !categories.includes(filter);
-      });
-    }));
-
-    // Reveal sections as they enter the viewport (with reduced-motion fallback)
-    const revealItems = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.10 });
-      revealItems.forEach(item => observer.observe(item));
-    } else {
-      revealItems.forEach(item => item.classList.add('visible'));
-    }
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <div class="toast mono" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
