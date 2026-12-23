@@ -62,7 +62,7 @@
       stack: ['Python', 'Gradio', 'FastAPI concepts', 'ChromaDB', 'REST APIs'],
       links: [
         { label: 'Open dashboard', href: 'https://gym-pro-web-inky.vercel.app/admin/dashboard', primary: true },
-        { label: 'Hugging Face Space', href: 'https://huggingface.co/spaces/mohamad-alshiekh/gym-pro-food', primary: false }
+        { label: 'Hugging Face Space', href: 'https://huggingface.co/spaces/mohamad-alshiekh/weekly_woorkout', primary: false }
       ]
     },
     toys101: {
