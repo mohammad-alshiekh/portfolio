@@ -110,6 +110,38 @@
         { label: 'App Store', href: 'https://apps.apple.com/us/app/cryomain/id6464375035', primary: true },
         { label: 'APKPure', href: 'https://apkpure.com/cryomain/com.line.cryomain', primary: false }
       ]
+    },
+    weather: {
+      kicker: 'Mobile Engineering · Personal Project',
+      title: 'Weather Forecast App',
+      summary: 'A premium weather forecast app inspired by the iPhone Weather interface, built with Flutter and Clean Architecture. It provides current conditions, hourly and 7-day forecasts, city search, geolocation, and detailed metrics such as humidity, wind speed, UV index, visibility, pressure, and sunrise/sunset.',
+      role: 'Personal project implemented with Flutter, BLoC, GetIt, Dio, Hive, and the Open-Meteo API, following a three-layer Clean Architecture structure.',
+      highlights: [
+        'Current conditions plus 24-hour and 7-day forecasts with weather icons.',
+        'City search and automatic geolocation for worldwide locations.',
+        'Detailed weather metrics, pull-to-refresh, offline caching, and dark/light themes.',
+        'Weather-themed backgrounds, glassmorphism, animations, and responsive layouts.'
+      ],
+      stack: ['Flutter', 'Dart', 'BLoC', 'GetIt', 'Dio', 'Hive', 'Open-Meteo'],
+      links: [
+        { label: 'View repository', href: 'https://github.com/mohammad-alshiekh/weather_forecast_app', primary: true }
+      ]
+    },
+    'secure-vault': {
+      kicker: 'Mobile Engineering · Personal Project',
+      title: 'Secure Vault',
+      summary: 'A premium, cross-platform password manager built with Flutter and Clean Architecture, focused on security, privacy, and an enterprise-grade UI/UX. It stores credentials offline with AES-256 encryption, supports biometric unlock, and includes a password generator, strength checker, categories and tags, secure notes, auto-lock, and encrypted backup and restore.',
+      role: 'Personal project implementing a secure vault with Flutter, BLoC/Cubit, GetIt, encrypted Hive boxes, Flutter Secure Storage, and AES-256-GCM encryption.',
+      highlights: [
+        'AES-256-GCM encryption for credentials, usernames, URLs, and secure notes.',
+        'Offline-first storage with encrypted Hive boxes and keys protected in Flutter Secure Storage.',
+        'Biometric authentication with master-password fallback and automatic locking.',
+        'Password generator, real-time strength checker, categories/tags, and encrypted backup/restore.'
+      ],
+      stack: ['Flutter', 'Dart', 'BLoC/Cubit', 'GetIt', 'Hive', 'Flutter Secure Storage', 'AES-256'],
+      links: [
+        { label: 'View repository', href: 'https://github.com/mohammad-alshiekh/secure_vault', primary: true }
+      ]
     }
   };
 

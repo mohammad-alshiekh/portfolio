@@ -623,16 +623,46 @@ html[data-theme="dark"] .btn-primary:hover {
    ========================================================================== */
 
 .exp-list {
+  position: relative;
   display: grid;
   gap: 32px;
+  padding-left: 22px;
+}
+
+.exp-list::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  width: 1px;
+  background: var(--border);
 }
 
 .exp-item {
+  position: relative;
   display: grid;
   grid-template-columns: 175px minmax(0, 1fr);
   gap: 28px;
   padding-bottom: 32px;
   border-bottom: 1px solid var(--border);
+}
+
+.exp-item::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--blue);
+}
+
+.exp-item.is-current::before {
+  background: var(--blue);
+  border-color: var(--blue);
 }
 
 .exp-item:last-child {
@@ -676,6 +706,10 @@ html[data-theme="dark"] .btn-primary:hover {
   color: var(--muted);
   font-size: 14.5px;
   line-height: 1.65;
+}
+
+.exp-tags {
+  margin-top: 14px;
 }
 
 /* ==========================================================================

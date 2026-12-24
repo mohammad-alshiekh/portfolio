@@ -141,10 +141,11 @@
         <div class="split-heading">
           <p class="section-label">Experience</p>
           <h2 id="experience-title">Work history &amp; development.</h2>
+          <p class="split-note">Roles across mobile development, quality assurance, and independent security work — separating production experience from ongoing study.</p>
         </div>
         <div class="split-body">
           <div class="exp-list">
-            <article class="exp-item">
+            <article class="exp-item is-current">
               <div class="exp-meta">
                 <span class="exp-dates mono">Sep 2025 – Present</span>
                 <span class="badge badge-blue">Ongoing</span>
@@ -157,6 +158,9 @@
                   <li>Building and documenting full-stack and application security projects, including performance testing for a reverse-proxy WAF.</li>
                   <li>Applying structured quality assurance practices to software and API testing.</li>
                 </ul>
+                <div class="tech-tags exp-tags">
+                  <span>Security</span><span>SOC</span><span>WAF</span><span>QA</span>
+                </div>
               </div>
             </article>
 
@@ -172,6 +176,9 @@
                   <li>Integrated REST APIs and followed structured mobile architecture patterns.</li>
                   <li>Partnered with development and QA teams throughout feature delivery and release validation.</li>
                 </ul>
+                <div class="tech-tags exp-tags">
+                  <span>Flutter</span><span>REST APIs</span><span>Mobile Architecture</span><span>QA</span>
+                </div>
               </div>
             </article>
 
@@ -187,6 +194,9 @@
                   <li>Integrated REST APIs and supported end-to-end mobile user workflows.</li>
                   <li>Collaborated with cross-functional product and engineering teams across releases.</li>
                 </ul>
+                <div class="tech-tags exp-tags">
+                  <span>Flutter</span><span>REST APIs</span><span>Enterprise Apps</span>
+                </div>
               </div>
             </article>
           </div>
@@ -207,132 +217,17 @@
 
         <div class="filter-bar">
           <div class="filter-tabs" role="tablist" aria-label="Filter projects">
-            <button class="filter-tab is-active" type="button" data-filter="all" role="tab" aria-selected="true">All (6)</button>
+            <button class="filter-tab is-active" type="button" data-filter="all" role="tab" aria-selected="true">All (8)</button>
             <button class="filter-tab" type="button" data-filter="security" role="tab" aria-selected="false">Security</button>
             <button class="filter-tab" type="button" data-filter="web" role="tab" aria-selected="false">Web</button>
             <button class="filter-tab" type="button" data-filter="ai" role="tab" aria-selected="false">AI &amp; Data</button>
             <button class="filter-tab" type="button" data-filter="mobile" role="tab" aria-selected="false">Mobile</button>
           </div>
-          <span class="mono project-count" id="projectCount" aria-live="polite">6 projects</span>
+          <span class="mono project-count" id="projectCount" aria-live="polite">8 projects</span>
         </div>
 
         <div class="projects-grid">
-          <!-- WAF & DDoS Protection System -->
-          <article class="project-card" data-category="security" data-project="waf">
-            <button class="project-media-btn" type="button" data-open-project="waf" aria-label="Open details for WAF and DDoS Protection System">
-              <img class="project-cover" src="assets/projects/waf-preview.jpg" alt="Illustrative dashboard preview for WAF and DDoS Protection System" loading="lazy">
-              <span class="cover-caption mono">Preview illustration</span>
-            </button>
-            <div class="project-content">
-              <div class="project-kicker-row">
-                <span class="badge badge-blue">Security Engineering</span>
-                <span class="project-year mono">Personal Project</span>
-              </div>
-              <h3>WAF &amp; DDoS Protection System</h3>
-              <p class="project-desc">A reverse-proxy Web Application Firewall exploring layered rate limiting, per-IP connection controls, and behavioral bot detection, paired with traffic simulation and Prometheus/Grafana observability.</p>
-              <p class="project-role"><strong>Contribution:</strong> Implemented performance tests using the included traffic generator.</p>
-              <div class="tech-tags">
-                <span>NestJS</span><span>Redis</span><span>Next.js</span><span>Prometheus</span><span>Grafana</span><span>Docker</span>
-              </div>
-              <div class="project-footer">
-                <a class="proj-btn proj-btn-primary" href="https://github.com/mohammad-alshiekh/WFA_DDOS" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a class="proj-btn" href="https://wfaddos.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-                <button class="proj-link proj-link-more" type="button" data-open-project="waf">Details →</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Complaint Management System -->
-          <article class="project-card" data-category="web" data-project="cmcs">
-            <button class="project-media-btn" type="button" data-open-project="cmcs" aria-label="Open details for Complaint Management System">
-              <img class="project-cover" src="assets/projects/cmcs-preview.jpg" alt="Illustrative dashboard preview for Complaint Management System" loading="lazy">
-              <span class="cover-caption mono">Preview illustration</span>
-            </button>
-            <div class="project-content">
-              <div class="project-kicker-row">
-                <span class="badge">Web Platform</span>
-                <span class="project-year mono">Public Repo</span>
-              </div>
-              <h3>Complaint Management System</h3>
-              <p class="project-desc">A Next.js platform for tracking citizen complaints across multiple agencies with role-based access control, status lifecycle management, filtering, file attachments, and analytics dashboards.</p>
-              <p class="project-role"><strong>Scope:</strong> Frontend platform integrated with a RESTful backend.</p>
-              <div class="tech-tags">
-                <span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Recharts</span>
-              </div>
-              <div class="project-footer">
-                <a class="proj-btn proj-btn-primary" href="https://github.com/mohammad-alshiekh/complaints_management" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <button class="proj-link proj-link-more" type="button" data-open-project="cmcs">Details →</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Gym Pro -->
-          <article class="project-card" data-category="ai" data-project="gym">
-            <button class="project-media-btn" type="button" data-open-project="gym" aria-label="Open details for Gym Pro">
-              <img class="project-cover" src="assets/projects/gym-pro-preview.jpg" alt="Illustrative dashboard preview for Gym Pro" loading="lazy">
-              <span class="cover-caption mono">Preview illustration</span>
-            </button>
-            <div class="project-content">
-              <div class="project-kicker-row">
-                <span class="badge">AI &amp; Data</span>
-                <span class="project-year mono">Development</span>
-              </div>
-              <h3>Gym Pro</h3>
-              <p class="project-desc">An AI-assisted fitness and nutrition application combining structured user inputs, deterministic nutrition calculations, exercise retrieval via ChromaDB, and model-backed recommendations.</p>
-              <p class="project-role"><strong>Context:</strong> Separate dashboard, backend, and model integrations across deployments.</p>
-              <div class="tech-tags">
-                <span>Python</span><span>Gradio</span><span>ChromaDB</span><span>REST APIs</span>
-              </div>
-              <div class="project-footer">
-                <a class="proj-btn proj-btn-primary" href="https://gym-pro-web-inky.vercel.app/admin/dashboard" target="_blank" rel="noopener noreferrer">Dashboard ↗</a>
-                <a class="proj-btn" href="https://huggingface.co/spaces/mohamad-alshiekh/weekly_woorkout" target="_blank" rel="noopener noreferrer">HF Space ↗</a>
-                <button class="proj-link proj-link-more" type="button" data-open-project="gym">Details →</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 101 Toys -->
-          <article class="project-card project-card-media" data-category="mobile" data-project="toys101">
-            <button class="project-media-btn media-banner" type="button" data-open-project="toys101" aria-label="Open details for 101 Toys">
-              <div class="media-copy">
-                <img class="media-icon" src="assets/downloads/toys101-icon.png" alt="101 Toys app icon" loading="lazy">
-                <div class="media-title-group">
-                  <strong>101 Toys</strong>
-                  <span>Bilingual E-commerce</span>
-                </div>
-              </div>
-              <div class="media-phone">
-                <img class="media-shot" src="assets/downloads/toys101-shot-2.webp" alt="101 Toys mobile application screenshot" loading="lazy">
-              </div>
-              <span class="cover-caption mono">Real app screenshot</span>
-            </button>
-            <div class="project-content">
-              <div class="project-kicker-row">
-                <span class="badge badge-green">Published App</span>
-                <span class="project-year mono">Mobile</span>
-              </div>
-              <h3>101 Toys</h3>
-              <p class="project-desc">A bilingual e-commerce application with age-based product discovery, an interactive gift finder, gift registries, address management, and checkout workflows.</p>
-              <p class="project-role"><strong>Contribution:</strong> Developed assigned Flutter modules and integrated REST API endpoints.</p>
-              <div class="tech-tags">
-                <span>Flutter</span><span>Dart</span><span>REST APIs</span><span>Mobile UX</span>
-              </div>
-              <div class="project-footer">
-                <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.techgrowth.toys101" target="_blank" rel="noopener noreferrer" aria-label="Get 101 Toys on Google Play">
-                  <svg class="store-icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.2l-.1.1z" fill="#32bbff"/>
-                    <path d="M16.1 15.6 13 12.5v-.2l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2-.1 0z" fill="#ffbe00"/>
-                    <path d="M16.2 15.5 13 12.3 3.6 21.7c.3.4.9.4 1.6.1l11-6.3z" fill="#ff3a44"/>
-                    <path d="M16.2 9.1 5.2 2.8c-.7-.4-1.3-.3-1.6.1L13 12.3l3.2-3.2z" fill="#00f076"/>
-                  </svg>
-                  <span class="store-copy"><small>GET IT ON</small><strong>Google Play</strong></span>
-                </a>
-                <button class="proj-link proj-link-more" type="button" data-open-project="toys101">Details →</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Sakba -->
+<!-- Sakba -->
           <article class="project-card project-card-media" data-category="mobile" data-project="sakba">
             <button class="project-media-btn media-banner media-banner-warm" type="button" data-open-project="sakba" aria-label="Open details for Sakba Digital Tailoring">
               <div class="media-copy">
@@ -373,7 +268,7 @@
             </div>
           </article>
 
-          <!-- Cryomain Chat -->
+<!-- Cryomain Chat -->
           <article class="project-card project-card-media" data-category="mobile" data-project="cryomain">
             <button class="project-media-btn media-banner media-banner-cool" type="button" data-open-project="cryomain" aria-label="Open details for Cryomain Chat">
               <div class="media-copy">
@@ -411,6 +306,170 @@
               </div>
             </div>
           </article>
+
+<!-- 101 Toys -->
+          <article class="project-card project-card-media" data-category="mobile" data-project="toys101">
+            <button class="project-media-btn media-banner" type="button" data-open-project="toys101" aria-label="Open details for 101 Toys">
+              <div class="media-copy">
+                <img class="media-icon" src="assets/downloads/toys101-icon.png" alt="101 Toys app icon" loading="lazy">
+                <div class="media-title-group">
+                  <strong>101 Toys</strong>
+                  <span>Bilingual E-commerce</span>
+                </div>
+              </div>
+              <div class="media-phone">
+                <img class="media-shot" src="assets/downloads/toys101-shot-2.webp" alt="101 Toys mobile application screenshot" loading="lazy">
+              </div>
+              <span class="cover-caption mono">Real app screenshot</span>
+            </button>
+            <div class="project-content">
+              <div class="project-kicker-row">
+                <span class="badge badge-green">Published App</span>
+                <span class="project-year mono">Mobile</span>
+              </div>
+              <h3>101 Toys</h3>
+              <p class="project-desc">A bilingual e-commerce application with age-based product discovery, an interactive gift finder, gift registries, address management, and checkout workflows.</p>
+              <p class="project-role"><strong>Contribution:</strong> Developed assigned Flutter modules and integrated REST API endpoints.</p>
+              <div class="tech-tags">
+                <span>Flutter</span><span>Dart</span><span>REST APIs</span><span>Mobile UX</span>
+              </div>
+              <div class="project-footer">
+                <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.techgrowth.toys101" target="_blank" rel="noopener noreferrer" aria-label="Get 101 Toys on Google Play">
+                  <svg class="store-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.2l-.1.1z" fill="#32bbff"/>
+                    <path d="M16.1 15.6 13 12.5v-.2l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2-.1 0z" fill="#ffbe00"/>
+                    <path d="M16.2 15.5 13 12.3 3.6 21.7c.3.4.9.4 1.6.1l11-6.3z" fill="#ff3a44"/>
+                    <path d="M16.2 9.1 5.2 2.8c-.7-.4-1.3-.3-1.6.1L13 12.3l3.2-3.2z" fill="#00f076"/>
+                  </svg>
+                  <span class="store-copy"><small>GET IT ON</small><strong>Google Play</strong></span>
+                </a>
+                <button class="proj-link proj-link-more" type="button" data-open-project="toys101">Details →</button>
+              </div>
+            </div>
+          </article>
+
+<!-- WAF & DDoS Protection System -->
+          <article class="project-card" data-category="security" data-project="waf">
+            <button class="project-media-btn" type="button" data-open-project="waf" aria-label="Open details for WAF and DDoS Protection System">
+              <img class="project-cover" src="assets/projects/waf-preview.jpg" alt="Illustrative dashboard preview for WAF and DDoS Protection System" loading="lazy">
+              <span class="cover-caption mono">Preview illustration</span>
+            </button>
+            <div class="project-content">
+              <div class="project-kicker-row">
+                <span class="badge badge-blue">Security Engineering</span>
+                <span class="project-year mono">Personal Project</span>
+              </div>
+              <h3>WAF &amp; DDoS Protection System</h3>
+              <p class="project-desc">A reverse-proxy Web Application Firewall exploring layered rate limiting, per-IP connection controls, and behavioral bot detection, paired with traffic simulation and Prometheus/Grafana observability.</p>
+              <p class="project-role"><strong>Contribution:</strong> Implemented performance tests using the included traffic generator.</p>
+              <div class="tech-tags">
+                <span>NestJS</span><span>Redis</span><span>Next.js</span><span>Prometheus</span><span>Grafana</span><span>Docker</span>
+              </div>
+              <div class="project-footer">
+                <a class="proj-btn proj-btn-primary" href="https://github.com/mohammad-alshiekh/WFA_DDOS" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="proj-btn" href="https://wfaddos.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+                <button class="proj-link proj-link-more" type="button" data-open-project="waf">Details →</button>
+              </div>
+            </div>
+          </article>
+
+<!-- Complaint Management System -->
+          <article class="project-card" data-category="web" data-project="cmcs">
+            <button class="project-media-btn" type="button" data-open-project="cmcs" aria-label="Open details for Complaint Management System">
+              <img class="project-cover" src="assets/projects/cmcs-preview.jpg" alt="Illustrative dashboard preview for Complaint Management System" loading="lazy">
+              <span class="cover-caption mono">Preview illustration</span>
+            </button>
+            <div class="project-content">
+              <div class="project-kicker-row">
+                <span class="badge">Web Platform</span>
+                <span class="project-year mono">Public Repo</span>
+              </div>
+              <h3>Complaint Management System</h3>
+              <p class="project-desc">A Next.js platform for tracking citizen complaints across multiple agencies with role-based access control, status lifecycle management, filtering, file attachments, and analytics dashboards.</p>
+              <p class="project-role"><strong>Scope:</strong> Frontend platform integrated with a RESTful backend.</p>
+              <div class="tech-tags">
+                <span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Recharts</span>
+              </div>
+              <div class="project-footer">
+                <a class="proj-btn proj-btn-primary" href="https://github.com/mohammad-alshiekh/complaints_management" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <button class="proj-link proj-link-more" type="button" data-open-project="cmcs">Details →</button>
+              </div>
+            </div>
+          </article>
+
+<!-- Gym Pro -->
+          <article class="project-card" data-category="ai" data-project="gym">
+            <button class="project-media-btn" type="button" data-open-project="gym" aria-label="Open details for Gym Pro">
+              <img class="project-cover" src="assets/projects/gym-pro-preview.jpg" alt="Illustrative dashboard preview for Gym Pro" loading="lazy">
+              <span class="cover-caption mono">Preview illustration</span>
+            </button>
+            <div class="project-content">
+              <div class="project-kicker-row">
+                <span class="badge">AI &amp; Data</span>
+                <span class="project-year mono">Development</span>
+              </div>
+              <h3>Gym Pro</h3>
+              <p class="project-desc">An AI-assisted fitness and nutrition application combining structured user inputs, deterministic nutrition calculations, exercise retrieval via ChromaDB, and model-backed recommendations.</p>
+              <p class="project-role"><strong>Context:</strong> Separate dashboard, backend, and model integrations across deployments.</p>
+              <div class="tech-tags">
+                <span>Python</span><span>Gradio</span><span>ChromaDB</span><span>REST APIs</span>
+              </div>
+              <div class="project-footer">
+                <a class="proj-btn proj-btn-primary" href="https://gym-pro-web-inky.vercel.app/admin/dashboard" target="_blank" rel="noopener noreferrer">Dashboard ↗</a>
+                <a class="proj-btn" href="https://huggingface.co/spaces/mohamad-alshiekh/weekly_woorkout" target="_blank" rel="noopener noreferrer">HF Space ↗</a>
+                <button class="proj-link proj-link-more" type="button" data-open-project="gym">Details →</button>
+              </div>
+            </div>
+          </article>
+
+<!-- Secure Vault -->
+          <article class="project-card" data-category="mobile" data-project="secure-vault">
+            <button class="project-media-btn" type="button" data-open-project="secure-vault" aria-label="Open details for Secure Vault">
+              <img class="project-cover" src="assets/projects/secure_vault.png" alt="Secure Vault password manager interface preview" loading="lazy">
+              <span class="cover-caption mono">App preview</span>
+            </button>
+            <div class="project-content">
+              <div class="project-kicker-row">
+                <span class="badge badge-green">Flutter · Personal Project</span>
+                <span class="project-year mono">Mobile</span>
+              </div>
+              <h3>Secure Vault</h3>
+              <p class="project-desc">A premium, cross-platform password manager built with Flutter and Clean Architecture, focused on security, privacy, and an enterprise-grade UI. It stores credentials offline with AES-256 encryption and biometric unlock.</p>
+              <p class="project-role"><strong>Contribution:</strong> Personal project implementing a secure vault with Flutter, BLoC/Cubit, GetIt, encrypted Hive boxes, and Flutter Secure Storage.</p>
+              <div class="tech-tags">
+                <span>Flutter</span><span>Dart</span><span>BLoC</span><span>GetIt</span><span>Hive</span><span>AES-256</span>
+              </div>
+              <div class="project-footer">
+                <a class="proj-btn proj-btn-primary" href="https://github.com/mohammad-alshiekh/secure_vault" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <button class="proj-link proj-link-more" type="button" data-open-project="secure-vault">Details →</button>
+              </div>
+            </div>
+          </article>
+
+<!-- Weather Forecast App -->
+          <article class="project-card" data-category="mobile" data-project="weather">
+            <button class="project-media-btn" type="button" data-open-project="weather" aria-label="Open details for Weather Forecast App">
+              <img class="project-cover" src="assets/projects/wather.png" alt="Weather Forecast App interface preview" loading="lazy">
+              <span class="cover-caption mono">App preview</span>
+            </button>
+            <div class="project-content">
+              <div class="project-kicker-row">
+                <span class="badge badge-green">Flutter · Personal Project</span>
+                <span class="project-year mono">Mobile</span>
+              </div>
+              <h3>Weather Forecast App</h3>
+              <p class="project-desc">A premium weather forecast app inspired by the iPhone Weather interface, built with Flutter and Clean Architecture, featuring current conditions, hourly and 7-day forecasts, city search, geolocation, and detailed weather metrics.</p>
+              <p class="project-role"><strong>Contribution:</strong> Personal project implemented with Flutter, BLoC, GetIt, Dio, Hive, and the Open-Meteo API.</p>
+              <div class="tech-tags">
+                <span>Flutter</span><span>Dart</span><span>BLoC</span><span>GetIt</span><span>Dio</span><span>Hive</span>
+              </div>
+              <div class="project-footer">
+                <a class="proj-btn proj-btn-primary" href="https://github.com/mohammad-alshiekh/weather_forecast_app" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <button class="proj-link proj-link-more" type="button" data-open-project="weather">Details →</button>
+              </div>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
